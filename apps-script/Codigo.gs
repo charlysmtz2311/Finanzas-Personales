@@ -243,7 +243,7 @@ function llamarGeminiMultimodal_(prompt, base64Data, mimeType) {
     throw new Error('Falta GEMINI_API_KEY en Propiedades del script (Configuración del proyecto > Propiedades de secuencia de comandos).');
   }
   const cleanBase64 = base64Data.includes(',') ? base64Data.split(',')[1] : base64Data;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
   const payload = {
     contents: [{
@@ -261,6 +261,7 @@ function llamarGeminiMultimodal_(prompt, base64Data, mimeType) {
   const res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
+    headers: { 'x-goog-api-key': apiKey },
     payload: JSON.stringify(payload),
     muteHttpExceptions: true
   });
