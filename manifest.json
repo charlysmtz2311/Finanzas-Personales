@@ -1,11 +1,11 @@
 {
-  "name": "Finanzas Personales",
-  "short_name": "Finanzas",
-  "description": "Control de ingresos, gastos, quincenas, deudas y pagos fijos",
+  "name": "C-Finanzas",
+  "short_name": "C-Finanzas",
+  "description": "Control personal de ingresos, gastos, tickets con IA, listas de súper y rendimiento de gasolina",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0D1526",
+  "theme_color": "#F2F2F7",
   "orientation": "portrait-primary",
   "icons": [
     {

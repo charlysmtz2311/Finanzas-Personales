@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>C-Finanzas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#F2F2F7">
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/charlysmtz2311/Finanzas-Personales/main/icono.png">
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/charlysmtz2311/Finanzas-Personales/main/icono.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ios-bg: #F2F2F7;
+      --ios-card: #FFFFFF;
+      --ios-sep: rgba(60, 60, 67, 0.12);
+      --ios-label: #000000;
+      --ios-label-2: #636366;
+      --ios-label-3: #8E8E93;
+      --ios-blue: #007AFF;
+      --ios-green: #16A34A;
+      --ios-emerald: #10B981;
+      --ios-red: #FF3B30;
+      --ios-orange: #FF9500;
+      --brand-navy: #0D1526;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ios-bg);
+      color: var(--ios-label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Prevent iOS Safari auto-zoom on form focus */
+    input, select, textarea {
+      font: inherit;
+      font-size: 16px !important;
+      color: var(--ios-label);
+    }
+
+    .ios-header {
+      padding-top: calc(var(--safe-top) + 10px);
+      background: rgba(242, 242, 247, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid var(--ios-sep);
+    }
+
+    .ios-tabbar {
+      padding-bottom: calc(var(--safe-bottom) + 6px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 0.5px solid var(--ios-sep);
+    }
+
+    .safe-main {
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+    }
+
+    .ios-card {
+      background: var(--ios-card);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(60, 60, 67, 0.08);
+    }
+
+    .hero-wallet {
+      background:
+        radial-gradient(120% 100% at 95% 0%, rgba(16, 185, 129, 0.28) 0%, transparent 55%),
+        radial-gradient(90% 90% at 0% 100%, rgba(0, 122, 255, 0.25) 0%, transparent 55%),
+        linear-gradient(155deg, #131E36 0%, #0D1526 58%, #090F1C 100%);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px -12px rgba(13, 21, 38, 0.55);
+    }
+
+    .ios-segmented {
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 12px;
+      padding: 3px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .ios-seg-btn {
+      border-radius: 9.5px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 8px;
+      color: var(--ios-label-2);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ios-seg-btn.active {
+      background: #FFFFFF;
+      color: #000000;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+    }
+
+    .ios-input {
+      width: 100%;
+      background: #F2F2F7;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 11px 13px;
+      min-height: 44px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .ios-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+    }
+
+    .ios-input-white {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid rgba(60, 60, 67, 0.16);
+      border-radius: 12px;
+      padding: 9px 11px;
+      min-height: 42px;
+    }
+
+    .ios-input-white:focus {
+      outline: none;
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14);
+    }
+
+    .ios-btn-primary {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 14px;
+      min-height: 48px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .ios-btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+
+    .ios-btn-dark {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 14px;
+      min-height: 48px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .ios-btn-dark:active { transform: scale(0.98); opacity: 0.9; }
+
+    .tab-item {
+      color: #8E8E93;
+      transition: color 0.15s ease;
+    }
+
+    .tab-item.active {
+      color: var(--ios-blue);
+    }
+
+    .tab-item svg {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.85;
+    }
+
+    .tab-item.active svg {
+      stroke-width: 2.25;
+    }
+
+    .pill-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 2px;
+    }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+
+    .ios-pill {
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #FFFFFF;
+      color: var(--ios-label-2);
+      border: 0.5px solid var(--ios-sep);
+      transition: all 0.15s ease;
+    }
+
+    .ios-pill.active {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      border-color: var(--brand-navy);
+    }
+
+    /* Native <dialog> iOS Bottom Sheets (Modern Web Guidance compliant) */
+    dialog.ios-sheet {
+      margin: auto 0 0 0;
+      padding: 0;
+      border: none;
+      width: 100%;
+      max-width: 100%;
+      max-height: 92dvh;
+      border-radius: 26px 26px 0 0;
+      background: #F2F2F7;
+      color: var(--ios-label);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      dialog.ios-sheet {
+        margin: auto;
+        max-width: 520px;
+        border-radius: 26px;
+        max-height: 88dvh;
+      }
+    }
+
+    dialog.ios-sheet[open] {
+      display: flex;
+      flex-direction: column;
+      animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.ios-sheet button:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    dialog.ios-sheet button:focus-visible {
+      outline: 2px solid var(--ios-blue);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    dialog::backdrop {
+      background: rgba(13, 21, 38, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    @keyframes sheetIn {
+      from { transform: translateY(24px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: calc(var(--safe-bottom) + 20px);
+    }
+
+    .ios-handle {
+      width: 36px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(60, 60, 67, 0.25);
+      margin: 8px auto 2px;
+    }
+
+    /* Native details accordion */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+
+    /* Toast */
+    .ios-toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      max-width: calc(100vw - 32px);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+    }
+
+    /* Loader overlay */
+    .ios-loader {
+      background: rgba(13, 21, 38, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ios-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Translucent Navigation Bar -->
+  <header class="ios-header sticky top-0 z-30 px-4 pb-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img
+          src="https://raw.githubusercontent.com/charlysmtz2311/Finanzas-Personales/main/icono.png"
+          alt="C-Finanzas"
+          class="w-9 h-9 rounded-[10px] shadow-sm object-cover bg-[#0D1526]"
+          onerror="this.style.display='none'">
+        <div>
+          <h1 class="text-[16px] font-bold tracking-tight leading-tight text-black">C-Finanzas</h1>
+          <p id="lblMesActual" class="text-[12px] text-[#8E8E93] font-medium leading-tight">Sincronizando...</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="h-9 px-3 rounded-full bg-[#0D1526] text-white text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer active:scale-95 transition shadow-sm" title="Escanear ticket con cámara">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Ticket</span>
+          <input type="file" accept="image/*" class="hidden" onchange="iniciarEscaneoTicket(event)">
+        </label>
+        <button type="button" onclick="cargarDatos()" aria-label="Sincronizar" class="w-9 h-9 rounded-full bg-white/90 border border-black/5 text-[#007AFF] inline-flex items-center justify-center active:scale-95 transition shadow-sm">
+          <svg id="syncIcon" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loader Overlay -->
+  <div id="loader" class="fixed inset-0 z-50 ios-loader flex items-center justify-center p-6">
+    <div class="bg-white/95 rounded-[24px] px-7 py-6 shadow-2xl text-center max-w-xs w-full">
+      <img src="https://raw.githubusercontent.com/charlysmtz2311/Finanzas-Personales/main/icono.png" alt="" class="w-12 h-12 rounded-[14px] mx-auto mb-3 shadow-md bg-[#0D1526]" onerror="this.style.display='none'">
+      <div class="w-6 h-6 border-[2.5px] border-[#007AFF] border-t-transparent rounded-full animate-spin mx-auto mb-2.5"></div>
+      <p id="loaderText" class="text-[14px] font-semibold text-black">Cargando tus finanzas...</p>
+      <p id="loaderSub" class="text-[12px] text-[#8E8E93] mt-0.5">Conectando con Google Sheets</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite" class="ios-toast hidden px-4 py-2.5 rounded-full text-[13px] font-semibold shadow-lg text-white"></div>
+
+  <main class="max-w-lg mx-auto px-4 pt-3 safe-main space-y-4">
+
+    <!-- ==================== TAB 1: INICIO ==================== -->
+    <section id="tab-inicio" class="space-y-4">
+      <!-- Apple Wallet Hero Card -->
+      <div class="hero-wallet text-white p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-medium text-white/65 tracking-wide">Saldo disponible real</span>
+          <span id="badgeQuincenaHome" class="text-[11px] font-semibold bg-white/15 px-2.5 py-0.5 rounded-full text-white/90">Q2</span>
+        </div>
+        <p id="kpiSaldoReal" class="text-[36px] font-bold tracking-tight mt-1 tabular leading-none">$0.00</p>
+        <p class="text-[12px] text-white/55 mt-1.5">Libre tras apartar fijos pendientes y mínimos de deuda</p>
+
+        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/10">
+          <div>
+            <span class="text-[11px] text-white/55 block">Ingresos</span>
+            <span id="kpiIngresos" class="text-[14px] font-bold text-[#34D399] tabular">$0.00</span>
+          </div>
+          <div>
+            <span class="text-[11px] text-white/55 block">Gastos</span>
+            <span id="kpiGastos" class="text-[14px] font-bold text-[#FB7185] tabular">$0.00</span>
+          </div>
+          <div>
+            <span class="text-[11px] text-white/55 block">Apartado</span>
+            <span id="kpiApartado" class="text-[14px] font-bold text-[#FBBF24] tabular">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" onclick="abrirModal('modalIngreso')" class="ios-card py-3.5 px-2 flex flex-col items-center gap-1.5 active:scale-95 transition">
+          <span class="w-9 h-9 rounded-full bg-[#34C759]/15 text-[#16A34A] inline-flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+          <span class="text-[12px] font-semibold text-black">Ingreso</span>
+        </button>
+        <button type="button" onclick="abrirModal('modalGasto')" class="ios-card py-3.5 px-2 flex flex-col items-center gap-1.5 active:scale-95 transition">
+          <span class="w-9 h-9 rounded-full bg-[#FF3B30]/12 text-[#FF3B30] inline-flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+          </span>
+          <span class="text-[12px] font-semibold text-black">Gasto</span>
+        </button>
+        <label class="ios-card py-3.5 px-2 flex flex-col items-center gap-1.5 active:scale-95 transition cursor-pointer">
+          <span class="w-9 h-9 rounded-full bg-[#007AFF]/12 text-[#007AFF] inline-flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </span>
+          <span class="text-[12px] font-semibold text-black">Foto Ticket</span>
+          <input type="file" accept="image/*" class="hidden" onchange="iniciarEscaneoTicket(event)">
+        </label>
+      </div>
+
+      <!-- Smart Insights Strip -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="cambiarTab('super')" class="ios-card p-3.5 text-left active:scale-[0.98] transition">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wide">Próximo Súper</span>
+            <span class="text-[#007AFF] text-[12px] font-semibold">›</span>
+          </div>
+          <p id="homeSuperFaltan" class="text-[18px] font-bold text-black mt-1 tabular">0 art.</p>
+          <p id="homeSuperEst" class="text-[12px] text-[#8E8E93] truncate">Sin pendientes</p>
+        </button>
+        <button type="button" onclick="cambiarTab('gasolina')" class="ios-card p-3.5 text-left active:scale-[0.98] transition">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#8E8E93] uppercase tracking-wide">Gasolina Mes</span>
+            <span class="text-[#007AFF] text-[12px] font-semibold">›</span>
+          </div>
+          <p id="homeGasMes" class="text-[18px] font-bold text-black mt-1 tabular">$0.00</p>
+          <p id="homeGasMejor" class="text-[12px] text-[#16A34A] font-medium truncate">Registra 2 llenos</p>
+        </button>
+      </div>
+
+      <!-- Gráfica Balance -->
+      <div class="ios-card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[15px] font-bold text-black">Panorama del mes</h2>
+          <span id="lblDeudaMini" class="text-[12px] font-medium text-[#8E8E93] tabular">Deuda: $0.00</span>
+        </div>
+        <div class="h-40"><canvas id="chartBalance"></canvas></div>
+      </div>
+
+      <!-- Gráfica Categorías -->
+      <div class="ios-card p-4">
+        <h2 class="text-[15px] font-bold text-black mb-2">En qué se va el dinero</h2>
+        <div class="h-44 flex items-center justify-center"><canvas id="chartCategorias"></canvas></div>
+      </div>
+
+      <!-- Movimientos recientes -->
+      <div class="ios-card p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-[15px] font-bold text-black">Recientes</h2>
+          <button type="button" onclick="cambiarTab('gastos')" class="text-[13px] font-semibold text-[#007AFF]">Ver todo</button>
+        </div>
+        <div id="listaUltimosGastos" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GASTOS & TICKETS ==================== -->
+    <section id="tab-gastos" class="hidden space-y-4">
+      <div class="flex items-end justify-between">
+        <h2 class="text-[28px] font-bold tracking-tight leading-none">Gastos</h2>
+        <div class="flex gap-2">
+          <button type="button" onclick="abrirModal('modalIngreso')" class="text-[13px] font-semibold text-[#16A34A] bg-[#34C759]/12 px-3 py-1.5 rounded-full">+ Ingreso</button>
+          <button type="button" onclick="abrirModal('modalGasto')" class="text-[13px] font-semibold text-white bg-[#007AFF] px-3.5 py-1.5 rounded-full">+ Gasto</button>
+        </div>
+      </div>
+
+      <!-- Hero Scanner Card -->
+      <label class="ios-card p-4 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition border border-[#007AFF]/15">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#0D1526] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[15px] font-bold text-black">Escanear ticket con foto</p>
+            <p class="text-[12px] text-[#8E8E93] truncate">Extrae productos, corrige si hay error y compara precios</p>
+          </div>
+        </div>
+        <span class="text-[13px] font-semibold text-[#007AFF] shrink-0">Cámara ›</span>
+        <input type="file" accept="image/*" class="hidden" onchange="iniciarEscaneoTicket(event)">
+      </label>
+
+      <!-- Segmented Control -->
+      <div class="ios-segmented grid-cols-3">
+        <button type="button" id="segGasMovs" onclick="setSubGastos('movs')" class="ios-seg-btn active">Gastos</button>
+        <button type="button" id="segGasTickets" onclick="setSubGastos('tickets')" class="ios-seg-btn">Tickets</button>
+        <button type="button" id="segGasIng" onclick="setSubGastos('ingresos')" class="ios-seg-btn">Ingresos</button>
+      </div>
+
+      <div id="subGastosMovs" class="ios-card px-4 py-1">
+        <div id="listaTodosGastos" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+
+      <div id="subGastosTickets" class="hidden space-y-3">
+        <p class="text-[12px] text-[#8E8E93] px-1">Toca cualquier ticket para revisar o corregir los productos capturados.</p>
+        <div id="listaTicketsGastos" class="space-y-2.5"></div>
+      </div>
+
+      <div id="subGastosIngresos" class="hidden ios-card px-4 py-1">
+        <div id="listaIngresos" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SÚPER (LISTAS + COMPARADOR + TICKETS) ==================== -->
+    <section id="tab-super" class="hidden space-y-4">
+      <div class="flex items-end justify-between">
+        <h2 class="text-[28px] font-bold tracking-tight leading-none">Súper</h2>
+        <label class="text-[13px] font-semibold text-white bg-[#0D1526] px-3.5 py-1.5 rounded-full cursor-pointer inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Ticket
+          <input type="file" accept="image/*" class="hidden" onchange="iniciarEscaneoTicket(event)">
+        </label>
+      </div>
+
+      <!-- Segmented Control -->
+      <div class="ios-segmented grid-cols-3">
+        <button type="button" id="subBtnLista" onclick="setSubSuper('lista')" class="ios-seg-btn active">Listas</button>
+        <button type="button" id="subBtnPrecios" onclick="setSubSuper('precios')" class="ios-seg-btn">Precios</button>
+        <button type="button" id="subBtnTickets" onclick="setSubSuper('tickets')" class="ios-seg-btn">Tickets</button>
+      </div>
+
+      <!-- SUBVISTA 1: LISTAS DE COMPRAS -->
+      <div id="subSuperLista" class="space-y-3.5">
+        <!-- Selector de múltiples listas -->
+        <div class="flex items-center gap-2">
+          <div id="pillsListasSuper" class="pill-scroll flex-1"></div>
+          <button type="button" onclick="abrirModalNuevaLista()" class="ios-pill shrink-0 !text-[#007AFF] !border-[#007AFF]/30">+ Lista</button>
+        </div>
+
+        <!-- Resumen de próxima ida -->
+        <div id="resumenProximaIda" class="ios-card p-4 space-y-2.5"></div>
+
+        <!-- Agregar producto -->
+        <form onsubmit="enviarItemSuper(event)" class="ios-card p-3.5 space-y-2.5">
+          <div class="flex gap-2">
+            <input id="sProducto" name="producto" aria-label="Producto a agregar" list="listaProductosConocidos" oninput="autocompletarCategoriaSuper()" placeholder="Agregar a la lista (ej. Leche, Huevo...)" required class="ios-input flex-1">
+            <button type="submit" class="bg-[#007AFF] text-white px-4 rounded-[13px] font-semibold text-[15px] min-h-[44px] shrink-0 active:scale-95 transition">Agregar</button>
+          </div>
+          <datalist id="listaProductosConocidos"></datalist>
+          <div class="grid grid-cols-12 gap-2">
+            <select id="sCategoria" name="categoria" aria-label="Categoría del producto" class="col-span-6 ios-input !py-2 !min-h-[40px] !text-[14px]"></select>
+            <input id="sCantidad" name="cantidad" aria-label="Cantidad" type="number" step="0.1" min="0.1" value="1" placeholder="Cant." class="col-span-3 ios-input !py-2 !min-h-[40px] text-center">
+            <select id="sUnidad" name="unidad" aria-label="Unidad" class="col-span-3 ios-input !py-2 !min-h-[40px] !text-[14px]">
+              <option>pza</option><option>kg</option><option>g</option><option>L</option><option>paq</option><option>bolsa</option><option>caja</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- Sugerencias rápidas de productos frecuentes -->
+        <div id="wrapFrecuentesSuper" class="hidden space-y-1.5">
+          <p class="text-[12px] font-semibold text-[#8E8E93] px-1">Sueles comprar</p>
+          <div id="chipsFrecuentes" class="pill-scroll"></div>
+        </div>
+
+        <!-- Modo de agrupación + acciones -->
+        <div class="flex items-center justify-between px-1">
+          <div class="inline-flex bg-black/5 rounded-lg p-0.5 text-[12px] font-semibold">
+            <button type="button" id="btnAgruparCat" onclick="setModoListaSuper('categoria')" class="px-2.5 py-1 rounded-md bg-white text-black shadow-sm">Por categoría</button>
+            <button type="button" id="btnAgruparTienda" onclick="setModoListaSuper('tienda')" class="px-2.5 py-1 rounded-md text-[#636366]">Por tienda ideal</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="copiarListaSuper()" class="text-[12px] font-semibold text-[#007AFF]">Copiar</button>
+            <button type="button" onclick="limpiarComprados()" class="text-[12px] font-semibold text-[#FF3B30]">Limpiar</button>
+          </div>
+        </div>
+
+        <div id="contenedorAcordeonSuper" class="space-y-2.5"></div>
+      </div>
+
+      <!-- SUBVISTA 2: COMPARADOR DE PRECIOS Y TIENDAS -->
+      <div id="subSuperPrecios" class="hidden space-y-3.5">
+        <!-- Ranking de tiendas -->
+        <div class="ios-card p-4 space-y-2.5">
+          <div>
+            <h3 class="text-[15px] font-bold text-black">Dónde te conviene comprar</h3>
+            <p class="text-[12px] text-[#8E8E93]">Basado en los precios reales de tus tickets guardados</p>
+          </div>
+          <div id="listaResumenTiendas" class="space-y-2"></div>
+        </div>
+
+        <!-- Buscador y filtro -->
+        <div class="ios-card p-3 space-y-2.5">
+          <search>
+            <input type="search" id="buscarProductoPrecio" name="buscar_precio" aria-label="Buscar producto o tienda" oninput="renderComparadorFiltrado()" placeholder="Buscar producto o tienda..." class="ios-input">
+          </search>
+          <div class="pill-scroll">
+            <button type="button" id="fltTodos" onclick="setFiltroPrecios('todos')" class="ios-pill active">Todos</button>
+            <button type="button" id="fltMulti" onclick="setFiltroPrecios('multi')" class="ios-pill">Comparados (2+ tiendas)</button>
+            <button type="button" id="fltAhorro" onclick="setFiltroPrecios('ahorro')" class="ios-pill">Mayor ahorro</button>
+          </div>
+        </div>
+
+        <!-- Lista de productos comparados -->
+        <div class="ios-card px-4 py-1">
+          <div id="listaComparadorPrecios" class="divide-y divide-[#E5E5EA]"></div>
+        </div>
+
+        <!-- Gasto del mes por categoría -->
+        <div class="ios-card p-4">
+          <h3 class="text-[15px] font-bold text-black mb-2">Gasto de despensa del mes</h3>
+          <div id="listaGastoCatSuper" class="divide-y divide-[#E5E5EA]"></div>
+        </div>
+      </div>
+
+      <!-- SUBVISTA 3: TICKETS GUARDADOS (EDITABLES) -->
+      <div id="subSuperTickets" class="hidden space-y-3">
+        <p class="text-[12px] text-[#8E8E93] px-1">Si Gemini leyó mal un producto o abreviatura (como en Tiendas 3B), toca el ticket para corregirlo y mejorar el comparador.</p>
+        <div id="listaTicketsSuper" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GASOLINA ==================== -->
+    <section id="tab-gasolina" class="hidden space-y-4">
+      <div class="flex items-end justify-between">
+        <h2 class="text-[28px] font-bold tracking-tight leading-none">Gasolina</h2>
+        <span id="kpiGasMes" class="text-[14px] font-bold text-[#636366] tabular">$0.00 / mes</span>
+      </div>
+
+      <!-- Selector de vehículo (NO mezcla auto y moto) -->
+      <div id="pillsVehiculosGas" class="pill-scroll"></div>
+
+      <!-- Tarjeta Decisión: ¿Dónde rinde mejor? -->
+      <div id="cardDecisionGas" class="hero-wallet text-white p-5 space-y-3"></div>
+
+      <!-- Explicación del método Full-to-Full -->
+      <details class="ios-card px-4 py-3">
+        <summary class="flex items-center justify-between cursor-pointer text-[13px] font-semibold text-[#007AFF]">
+          <span>¿Cómo se calcula cuál gasolinera rinde mejor?</span>
+          <span class="chev text-[11px] transition-transform">▼</span>
+        </summary>
+        <div class="mt-2.5 text-[13px] text-[#636366] space-y-1.5 leading-relaxed">
+          <p><strong>1. Regla de Tanque Lleno a Tanque Lleno:</strong> Cuando llenas el tanque hoy, los kilómetros recorridos desde el último lleno se hicieron con la gasolina de la <strong>carga anterior</strong>. Por eso la app asigna el rendimiento real (km/L) a la gasolinera que realmente consumiste.</p>
+          <p><strong>2. Cargas parciales:</strong> Si haces una carga parcial ("Lleno: No"), la app acumula esos litros hasta el siguiente tanque lleno para no inflar ni distorsionar tu rendimiento.</p>
+          <p><strong>3. Vehículos separados:</strong> Tu auto y tu moto se comparan por separado para que los ~35 km/L de la moto nunca contaminen el análisis del auto.</p>
+        </div>
+      </details>
+
+      <!-- Formulario de nueva carga -->
+      <form onsubmit="enviarGasolina(event)" class="ios-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[16px] font-bold text-black">Registrar carga</h3>
+          <label class="text-[12px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-3 py-1.5 rounded-full cursor-pointer inline-flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Leer ticket IA
+            <input type="file" accept="image/*" class="hidden" onchange="escanearTicketGasolina(event)">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="cFecha" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Fecha</label>
+            <input type="date" id="cFecha" required class="ios-input">
+          </div>
+          <div>
+            <label for="cVehiculo" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Vehículo</label>
+            <select id="cVehiculo" onchange="onChangeVehiculoForm()" class="ios-input"></select>
+          </div>
+        </div>
+
+        <div>
+          <label for="cGasolinera" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Gasolinera</label>
+          <input type="text" id="cGasolinera" list="listaEstaciones" placeholder="Ej. Pemex, Mobil, Shell, BP, G500..." required class="ios-input">
+          <datalist id="listaEstaciones"></datalist>
+        </div>
+
+        <!-- Odómetro -->
+        <div class="bg-[#F2F2F7] rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="font-semibold text-[#636366]">Odómetro (km)</span>
+            <span id="refOdoAnterior" class="font-semibold text-[#007AFF] tabular">1ra carga</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" step="0.1" id="cOdoInicial" name="odo_inicial" aria-label="Odómetro anterior en kilómetros" oninput="actualizarPreviewGas()" placeholder="Km anterior" class="ios-input-white tabular">
+            <input type="number" step="0.1" id="cOdoFinal" name="odo_final" aria-label="Odómetro actual en kilómetros" oninput="actualizarPreviewGas()" placeholder="Km actual *" required class="ios-input-white tabular font-semibold">
+          </div>
+        </div>
+
+        <!-- Litros, Total y Tanque lleno -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="cLitros" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Litros</label>
+            <input type="number" step="0.01" min="0.1" id="cLitros" name="litros" oninput="actualizarPreviewGas()" placeholder="0.00 L" required class="ios-input tabular">
+          </div>
+          <div>
+            <label for="cTotal" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Total pagado ($)</label>
+            <input type="number" step="0.01" min="1" id="cTotal" name="total_pagado" oninput="actualizarPreviewGas()" placeholder="$0.00" required class="ios-input tabular font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="cTanqueLleno" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">¿Llenaste el tanque?</label>
+            <select id="cTanqueLleno" name="tanque_lleno" onchange="actualizarPreviewGas()" class="ios-input">
+              <option value="Sí">Sí — Tanque lleno</option>
+              <option value="No">No — Carga parcial</option>
+            </select>
+          </div>
+          <div>
+            <label for="cMetodo" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Método</label>
+            <select id="cMetodo" name="metodo_gas" class="ios-input">
+              <option>Débito</option><option>Efectivo</option><option>Crédito</option><option>Transferencia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Vista previa en vivo del cálculo -->
+        <div id="gasLivePreview" class="hidden rounded-2xl bg-[#007AFF]/8 border border-[#007AFF]/15 px-3.5 py-2.5 flex items-center justify-between text-[12px]">
+          <span id="gasLiveLeft" class="font-medium text-[#0D1526] tabular"></span>
+          <span id="gasLiveRight" class="font-bold text-[#007AFF] tabular"></span>
+        </div>
+
+        <!-- Foto odómetro opcional -->
+        <label class="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-black/15 bg-[#F2F2F7]/70 py-2.5 text-[13px] font-semibold text-[#636366] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Foto del odómetro (opcional)
+          <input type="file" id="cFotoInput" name="foto_odo" accept="image/*" class="hidden" onchange="procesarFotoOdometro(event)">
+        </label>
+        <div id="previewFotoWrap" class="hidden relative">
+          <img id="previewFoto" alt="Vista previa odómetro" class="w-full max-h-36 object-cover rounded-2xl border border-black/10">
+          <button type="button" onclick="limpiarFotoGas()" class="absolute top-2 right-2 bg-black/75 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">Quitar</button>
+        </div>
+
+        <input type="text" id="cNotas" name="notas_gas" aria-label="Notas de la carga" placeholder="Notas (ej. Magna, Premium, carretera...)" class="ios-input">
+
+        <button type="submit" class="ios-btn-dark w-full text-[15px]">Guardar carga</button>
+      </form>
+
+      <!-- Comparativa por Gasolinera -->
+      <div class="ios-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[15px] font-bold text-black">Ranking de gasolineras</h3>
+          <span id="lblRankingVeh" class="text-[11px] font-semibold text-[#8E8E93]"></span>
+        </div>
+        <div id="tablaComparativaGas" class="space-y-2"></div>
+      </div>
+
+      <!-- Historial -->
+      <div class="ios-card p-4 space-y-2.5">
+        <h3 class="text-[15px] font-bold text-black">Historial de cargas</h3>
+        <div id="listaCargasGas" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SERVICIOS & DEUDAS ==================== -->
+    <section id="tab-deudas" class="hidden space-y-4">
+      <div class="flex items-end justify-between">
+        <h2 class="text-[28px] font-bold tracking-tight leading-none">Servicios</h2>
+        <label class="text-[13px] font-semibold text-white bg-[#007AFF] px-3.5 py-1.5 rounded-full cursor-pointer">
+          + Recibo / PDF
+          <input type="file" accept="image/*,application/pdf" class="hidden" onchange="iniciarEscaneoServicio(event)">
+        </label>
+      </div>
+
+      <!-- Pagos Fijos -->
+      <div class="ios-card p-4 space-y-2">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-[15px] font-bold text-black">Pagos Fijos</h3>
+          <span id="lblApartadoFijos" class="text-[12px] font-semibold text-[#FF9500] tabular"></span>
+        </div>
+        <div id="listaFijos" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+
+      <!-- Deudas Activas -->
+      <div class="ios-card p-4 space-y-2">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-[15px] font-bold text-black">Deudas</h3>
+          <span id="lblTotalDeudasTab" class="text-[12px] font-semibold text-[#FF3B30] tabular"></span>
+        </div>
+        <div id="listaDeudas" class="divide-y divide-[#E5E5EA]"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== iOS FROSTED BOTTOM TAB BAR ==================== -->
+  <nav aria-label="Navegación principal" class="ios-tabbar fixed bottom-0 inset-x-0 z-30">
+    <div class="max-w-lg mx-auto grid grid-cols-5 pt-2">
+      <button type="button" onclick="cambiarTab('inicio')" id="nav-inicio" class="tab-item active flex flex-col items-center gap-0.5 py-0.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span class="text-[10px] font-semibold">Inicio</span>
+      </button>
+      <button type="button" onclick="cambiarTab('gastos')" id="nav-gastos" class="tab-item flex flex-col items-center gap-0.5 py-0.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+        <span class="text-[10px] font-semibold">Gastos</span>
+      </button>
+      <button type="button" onclick="cambiarTab('super')" id="nav-super" class="tab-item flex flex-col items-center gap-0.5 py-0.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6.5"/></svg>
+        <span class="text-[10px] font-semibold">Súper</span>
+      </button>
+      <button type="button" onclick="cambiarTab('gasolina')" id="nav-gasolina" class="tab-item flex flex-col items-center gap-0.5 py-0.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M4 11h11"/><path d="M2 21h15"/><path d="M15 7h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2v0a1 1 0 0 0 1-1V9l-3-3"/></svg>
+        <span class="text-[10px] font-semibold">Gasolina</span>
+      </button>
+      <button type="button" onclick="cambiarTab('deudas')" id="nav-deudas" class="tab-item flex flex-col items-center gap-0.5 py-0.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+        <span class="text-[10px] font-semibold">Servicios</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALES NATIVOS (<dialog> iOS Bottom Sheets) ==================== -->
+
+  <!-- Modal Ingreso -->
+  <dialog id="modalIngreso" closedby="any" aria-labelledby="titleIngreso" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalIngreso')" class="text-[15px] text-[#007AFF] font-medium">Cancelar</button>
+      <h1 id="titleIngreso" class="text-[16px] font-bold">Nuevo Ingreso</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="enviarIngreso(event)" class="sheet-body p-5 space-y-3.5">
+      <div class="ios-card p-4">
+        <label for="iMonto" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Monto (MXN)</label>
+        <input type="number" step="0.01" min="0.01" id="iMonto" placeholder="0.00" required autofocus class="w-full text-[30px] font-bold text-[#16A34A] tabular bg-transparent focus:outline-none">
+      </div>
+      <div class="ios-card p-4 space-y-3">
+        <div>
+          <label for="iConcepto" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Concepto</label>
+          <input type="text" id="iConcepto" placeholder="Ej. Quincena, Comisión, Bono" required class="ios-input">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="iFecha" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Fecha</label>
+            <input type="date" id="iFecha" required class="ios-input">
+          </div>
+          <div>
+            <label for="iQuincena" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Quincena</label>
+            <select id="iQuincena" class="ios-input"><option>Q1</option><option>Q2</option></select>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="w-full min-h-[50px] rounded-[15px] bg-[#16A34A] text-white font-semibold text-[16px] active:scale-[0.98] transition">Guardar ingreso</button>
+    </form>
+  </dialog>
+
+  <!-- Modal Gasto -->
+  <dialog id="modalGasto" closedby="any" aria-labelledby="titleGasto" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalGasto')" class="text-[15px] text-[#007AFF] font-medium">Cancelar</button>
+      <h1 id="titleGasto" class="text-[16px] font-bold">Nuevo Gasto</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="enviarGasto(event)" class="sheet-body p-5 space-y-3.5">
+      <div class="ios-card p-4">
+        <label for="gMonto" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Monto (MXN)</label>
+        <input type="number" step="0.01" min="0.01" id="gMonto" placeholder="0.00" required autofocus class="w-full text-[30px] font-bold text-[#FF3B30] tabular bg-transparent focus:outline-none">
+      </div>
+      <div class="ios-card p-4 space-y-3">
+        <div>
+          <label for="gConcepto" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Concepto</label>
+          <input type="text" id="gConcepto" placeholder="Ej. Café, Súper, Farmacia" required class="ios-input">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="gCategoria" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Categoría</label>
+            <select id="gCategoria" class="ios-input">
+              <option>Súper</option><option>Comida fuera</option><option>Transporte/Gasolina</option>
+              <option>Servicios</option><option>Deudas</option><option>Casa</option><option>Personal</option><option>Salud</option><option>Otros</option>
+            </select>
+          </div>
+          <div>
+            <label for="gMetodo" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Método</label>
+            <select id="gMetodo" class="ios-input">
+              <option>Débito</option><option>Efectivo</option><option>Transferencia</option><option>Crédito</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="gFecha" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Fecha</label>
+          <input type="date" id="gFecha" required class="ios-input">
+        </div>
+      </div>
+      <button type="submit" class="w-full min-h-[50px] rounded-[15px] bg-[#FF3B30] text-white font-semibold text-[16px] active:scale-[0.98] transition">Guardar gasto</button>
+    </form>
+  </dialog>
+
+  <!-- Modal Editor Completo de Ticket (Nuevo OCR o Ticket Guardado) -->
+  <dialog id="modalTicket" closedby="none" aria-labelledby="titleTicket" class="ios-sheet !max-h-[95dvh]">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8 bg-[#F2F2F7] shrink-0">
+      <button type="button" onclick="cerrarEditorTicket()" class="text-[15px] text-[#007AFF] font-medium">Cancelar</button>
+      <h1 id="titleTicket" class="text-[16px] font-bold">Revisar Ticket</h1>
+      <button type="button" onclick="guardarEditorTicket()" class="text-[15px] text-[#007AFF] font-bold">Guardar</button>
+    </div>
+    <div class="sheet-body p-4 space-y-3.5">
+      <!-- Foto del ticket -->
+      <div id="tpFotoWrap" class="hidden ios-card p-2.5 flex items-center gap-3">
+        <img id="tpFotoImg" alt="Foto del ticket" class="w-16 h-16 rounded-xl object-cover border border-black/10 shrink-0 cursor-pointer" onclick="toggleZoomFotoTicket()">
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-bold text-black">Foto del ticket capturada</p>
+          <p class="text-[12px] text-[#8E8E93]">Toca la imagen para ampliarla mientras revisas las líneas</p>
+        </div>
+      </div>
+      <div id="tpLinkDriveWrap" class="hidden ios-card p-3 flex items-center justify-between">
+        <span class="text-[13px] font-medium text-[#636366]">Foto guardada en Drive</span>
+        <a id="tpLinkDrive" href="#" target="_blank" rel="noopener" class="text-[13px] font-semibold text-[#007AFF]">Abrir foto ↗</a>
+      </div>
+
+      <!-- Alertas / Diferencia de suma -->
+      <div id="tpAlertas" class="hidden rounded-2xl bg-[#FF9500]/12 border border-[#FF9500]/30 p-3 text-[12px] text-[#9A5B00] space-y-1.5"></div>
+
+      <!-- Encabezado del ticket -->
+      <div class="ios-card p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="tpTienda" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Tienda</label>
+            <input id="tpTienda" type="text" placeholder="Ej. Soriana, Tiendas 3B" class="ios-input">
+          </div>
+          <div>
+            <label for="tpFecha" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Fecha</label>
+            <input id="tpFecha" type="date" class="ios-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="tpTotal" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Total ($)</label>
+            <input id="tpTotal" type="number" step="0.01" oninput="actualizarResumenTicket()" class="ios-input tabular font-bold">
+          </div>
+          <div>
+            <label for="tpCategoria" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Categoría</label>
+            <select id="tpCategoria" class="ios-input !px-2 !text-[14px]">
+              <option>Súper</option><option>Comida fuera</option><option>Transporte/Gasolina</option>
+              <option>Servicios</option><option>Casa</option><option>Personal</option><option>Salud</option><option>Otros</option>
+            </select>
+          </div>
+          <div>
+            <label for="tpMetodo" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Pago</label>
+            <select id="tpMetodo" class="ios-input !px-2 !text-[14px]">
+              <option>Débito</option><option>Efectivo</option><option>Crédito</option><option>Transferencia</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos editables -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-[15px] font-bold text-black">Productos (<span id="tpCountProds">0</span>)</h2>
+            <p id="tpSumaInfo" class="text-[12px] text-[#8E8E93] tabular">Suma: $0.00</p>
+          </div>
+          <button type="button" onclick="agregarLineaProductoTicket()" class="text-[13px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-3 py-1.5 rounded-full">+ Producto</button>
+        </div>
+        <div id="tpProductosEditor" class="space-y-2.5"></div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <button type="button" onclick="guardarEditorTicket()" id="btnGuardarTicketMain" class="ios-btn-primary w-full text-[16px]">
+          Guardar ticket y actualizar Súper
+        </button>
+        <button type="button" id="btnEliminarTicket" onclick="confirmarEliminarTicket()" class="hidden w-full min-h-[46px] rounded-[14px] bg-[#FF3B30]/10 text-[#FF3B30] font-semibold text-[15px]">
+          Eliminar ticket completo
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Detalle Comparador de Producto -->
+  <dialog id="modalDetalleProducto" closedby="any" aria-labelledby="titleDetProd" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <span class="w-12"></span>
+      <h1 id="titleDetProd" class="text-[16px] font-bold truncate px-2">Comparador</h1>
+      <button type="button" onclick="cerrarModal('modalDetalleProducto')" class="text-[15px] text-[#007AFF] font-semibold">Listo</button>
+    </div>
+    <div id="bodyDetalleProducto" class="sheet-body p-5 space-y-4"></div>
+  </dialog>
+
+  <!-- Modal Nueva Lista de Compras -->
+  <dialog id="modalNuevaLista" closedby="any" aria-labelledby="titleNuevaLista" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalNuevaLista')" class="text-[15px] text-[#007AFF]">Cancelar</button>
+      <h1 id="titleNuevaLista" class="text-[16px] font-bold">Nueva Lista</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="crearNuevaListaSubmit(event)" class="sheet-body p-5 space-y-4">
+      <div class="ios-card p-4 space-y-2">
+        <label for="nlNombre" class="block text-[12px] font-semibold text-[#8E8E93]">Nombre de la lista</label>
+        <input id="nlNombre" type="text" placeholder="Ej. Tiendas 3B, Costco, Carne Asada, Farmacia" required autofocus class="ios-input">
+      </div>
+      <button type="submit" class="ios-btn-primary w-full text-[16px]">Crear lista</button>
+      <div id="wrapEliminarListaActual" class="hidden pt-2 border-t border-black/8">
+        <button type="button" onclick="eliminarListaActual()" class="w-full min-h-[44px] rounded-[13px] bg-[#FF3B30]/10 text-[#FF3B30] font-semibold text-[14px]">
+          Eliminar lista actual
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Editar Item de Lista -->
+  <dialog id="modalEditarItemLista" closedby="any" aria-labelledby="titleEditItem" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalEditarItemLista')" class="text-[15px] text-[#007AFF]">Cancelar</button>
+      <h1 id="titleEditItem" class="text-[16px] font-bold">Editar artículo</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="guardarEdicionItemLista(event)" class="sheet-body p-5 space-y-3.5">
+      <input type="hidden" id="elId">
+      <div class="ios-card p-4 space-y-3">
+        <div>
+          <label for="elProducto" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Producto</label>
+          <input id="elProducto" type="text" required class="ios-input">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="elCantidad" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Cantidad</label>
+            <input id="elCantidad" type="number" step="0.1" min="0.1" required class="ios-input tabular">
+          </div>
+          <div>
+            <label for="elUnidad" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Unidad</label>
+            <select id="elUnidad" class="ios-input">
+              <option>pza</option><option>kg</option><option>g</option><option>L</option><option>ml</option><option>paq</option><option>bolsa</option><option>caja</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="elCategoria" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Categoría</label>
+            <select id="elCategoria" class="ios-input"></select>
+          </div>
+          <div>
+            <label for="elLista" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Lista</label>
+            <select id="elLista" class="ios-input"></select>
+          </div>
+        </div>
+        <div>
+          <label for="elNotas" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Notas</label>
+          <input id="elNotas" type="text" placeholder="Ej. Deslactosada, marca preferida..." class="ios-input">
+        </div>
+      </div>
+      <button type="submit" class="ios-btn-primary w-full text-[16px]">Guardar cambios</button>
+      <button type="button" onclick="eliminarItemListaDesdeModal()" class="w-full min-h-[44px] rounded-[13px] bg-[#FF3B30]/10 text-[#FF3B30] font-semibold text-[15px]">Quitar de la lista</button>
+    </form>
+  </dialog>
+
+  <!-- Modal Recibo Servicio -->
+  <dialog id="modalServicio" closedby="any" aria-labelledby="titleServicio" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalServicio')" class="text-[15px] text-[#007AFF]">Cancelar</button>
+      <h1 id="titleServicio" class="text-[16px] font-bold">Recibo de Servicio</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="confirmarReciboServicio(event)" class="sheet-body p-5 space-y-3.5">
+      <div class="ios-card p-4 space-y-3">
+        <div>
+          <label for="spServicio" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Servicio</label>
+          <input id="spServicio" type="text" placeholder="Ej. CFE, Telmex, OOAPAS" required class="ios-input">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="spMonto" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Monto ($)</label>
+            <input id="spMonto" type="number" step="0.01" required class="ios-input tabular font-bold">
+          </div>
+          <div>
+            <label for="spFechaLimite" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Fecha límite</label>
+            <input id="spFechaLimite" type="date" class="ios-input">
+          </div>
+        </div>
+        <div>
+          <label for="spAccion" class="block text-[11px] font-semibold text-[#8E8E93] mb-1">Estado</label>
+          <select id="spAccion" class="ios-input">
+            <option value="por_pagar">Por pagar (apartar)</option>
+            <option value="pagado">Ya lo pagué</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="ios-btn-primary w-full text-[16px]">Guardar servicio</button>
+    </form>
+  </dialog>
+
+  <!-- Modal Pago rápido (Reemplaza window.prompt para Pagos Fijos / Deudas) -->
+  <dialog id="modalPagoRapido" closedby="any" aria-labelledby="titlePagoRapido" class="ios-sheet">
+    <div class="ios-handle"></div>
+    <div class="px-5 pt-2 pb-3 flex items-center justify-between border-b border-black/8">
+      <button type="button" onclick="cerrarModal('modalPagoRapido')" class="text-[15px] text-[#007AFF]">Cancelar</button>
+      <h1 id="titlePagoRapido" class="text-[16px] font-bold">Registrar pago</h1>
+      <span class="w-14"></span>
+    </div>
+    <form onsubmit="confirmarPagoRapido(event)" class="sheet-body p-5 space-y-4">
+      <p id="descPagoRapido" class="text-[14px] text-[#636366] text-center"></p>
+      <div class="ios-card p-4">
+        <label for="prMonto" class="block text-[12px] font-semibold text-[#8E8E93] mb-1">Monto (MXN)</label>
+        <input id="prMonto" type="number" step="0.01" min="0.01" required autofocus class="w-full text-[30px] font-bold text-[#007AFF] tabular bg-transparent focus:outline-none">
+      </div>
+      <button type="submit" id="btnConfirmPagoRapido" class="ios-btn-primary w-full text-[16px]">Confirmar</button>
+    </form>
+  </dialog>
+
+  <script>
+    /* ==================== ESTADO GLOBAL ==================== */
+    let appData = null;
+    let chartBal = null, chartCat = null;
+    let listaActivaSuper = 'Súper Principal';
+    let modoListaSuper = 'categoria'; // 'categoria' | 'tienda'
+    let filtroPrecios = 'todos';      // 'todos' | 'multi' | 'ahorro'
+    let vehiculoActivoGas = 'Nissan Versa V-Drive 2017';
+
+    // Temporales de cámara / edición
+    let fotoGasBase64 = '', fotoGasMime = 'image/jpeg';
+    let servTempFile = '', servTempMime = '';
+    let ticketEditState = null; // { mode: 'new'|'edit', id, tienda, fecha, total, categoria_general, metodoPago, advertencias[], productos[], fotoBase64, fotoMime, linkFoto }
+    let pagoRapidoCtx = null;
+
+    /* ==================== UTILIDADES ==================== */
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const escAttrJs = s => esc(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+    const money = n => (Number(n) || 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+
+    // Fecha local real (corrige bug UTC de toISOString en México después de las 6 PM)
+    function hoyLocalISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function setHoy() {
+      const h = hoyLocalISO();
+      ['gFecha', 'iFecha', 'cFecha'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = h;
+      });
+    }
+
+    function showLoader(msg, sub) {
+      document.getElementById('loaderText').textContent = msg || 'Procesando...';
+      document.getElementById('loaderSub').textContent = sub || 'Sincronizando con Google Sheets';
+      document.getElementById('loader').classList.remove('hidden');
+    }
+
+    function hideLoader() {
+      document.getElementById('loader').classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function toast(msg, tipo) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      const bg = tipo === 'err' ? 'bg-[#FF3B30]/95' : (tipo === 'ok' ? 'bg-[#16A34A]/95' : 'bg-[#0D1526]/92');
+      t.className = `ios-toast px-4 py-3 rounded-2xl text-[13px] font-semibold leading-snug text-center shadow-lg text-white w-max max-w-[90vw] ${bg}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), tipo === 'err' ? 5000 : 3400);
+    }
+
+    // Wrapper seguro de google.script.run (siempre maneja errores y nunca traba el loader)
+    function callGAS(fnName, ...args) {
+      return new Promise((resolve, reject) => {
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          if (window.__MOCK_GAS && typeof window.__MOCK_GAS[fnName] === 'function') {
+            setTimeout(() => {
+              try { resolve(window.__MOCK_GAS[fnName](...args)); }
+              catch (e) { reject(e); }
+            }, 150);
+            return;
+          }
+          reject(new Error('No se detectó Google Apps Script.'));
+          return;
+        }
+        google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+          [fnName](...args);
+      });
+    }
+
+    /* ==================== MODALES (<dialog> + Safari fallback) ==================== */
+    function abrirModal(id) {
+      setHoy();
+      const d = document.getElementById(id);
+      if (!d) return;
+      if (!d.open) d.showModal();
+    }
+
+    function cerrarModal(id) {
+      const d = document.getElementById(id);
+      if (d && d.open) d.close();
+    }
+
+    // Fallback de closedby="any" para Safari iOS (Modern Web Guidance)
+    function initDialogLightDismissFallback() {
+      if ('closedBy' in HTMLDialogElement.prototype) return;
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach(dialog => {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', e => { pressedOutside = outside(e, dialog); });
+        dialog.addEventListener('pointerup', e => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      });
+    }
+
+    /* ==================== NAVEGACIÓN ==================== */
+    function cambiarTab(tab) {
+      ['inicio', 'gastos', 'super', 'gasolina', 'deudas'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setSubGastos(sub) {
+      document.getElementById('subGastosMovs').classList.toggle('hidden', sub !== 'movs');
+      document.getElementById('subGastosTickets').classList.toggle('hidden', sub !== 'tickets');
+      document.getElementById('subGastosIngresos').classList.toggle('hidden', sub !== 'ingresos');
+      document.getElementById('segGasMovs').classList.toggle('active', sub === 'movs');
+      document.getElementById('segGasTickets').classList.toggle('active', sub === 'tickets');
+      document.getElementById('segGasIng').classList.toggle('active', sub === 'ingresos');
+    }
+
+    function setSubSuper(sub) {
+      document.getElementById('subSuperLista').classList.toggle('hidden', sub !== 'lista');
+      document.getElementById('subSuperPrecios').classList.toggle('hidden', sub !== 'precios');
+      document.getElementById('subSuperTickets').classList.toggle('hidden', sub !== 'tickets');
+      document.getElementById('subBtnLista').classList.toggle('active', sub === 'lista');
+      document.getElementById('subBtnPrecios').classList.toggle('active', sub === 'precios');
+      document.getElementById('subBtnTickets').classList.toggle('active', sub === 'tickets');
+    }
+
+    function setModoListaSuper(modo) {
+      modoListaSuper = modo;
+      document.getElementById('btnAgruparCat').className = modo === 'categoria' ? 'px-2.5 py-1 rounded-md bg-white text-black shadow-sm' : 'px-2.5 py-1 rounded-md text-[#636366]';
+      document.getElementById('btnAgruparTienda').className = modo === 'tienda' ? 'px-2.5 py-1 rounded-md bg-white text-black shadow-sm' : 'px-2.5 py-1 rounded-md text-[#636366]';
+      renderSuper();
+    }
+
+    function setFiltroPrecios(f) {
+      filtroPrecios = f;
+      ['fltTodos', 'fltMulti', 'fltAhorro'].forEach(id => document.getElementById(id).classList.remove('active'));
+      const map = { todos: 'fltTodos', multi: 'fltMulti', ahorro: 'fltAhorro' };
+      document.getElementById(map[f]).classList.add('active');
+      renderComparadorFiltrado();
+    }
+
+    /* ==================== COMPRESIÓN DE IMÁGENES ==================== */
+    function comprimirImagen(file, callback) {
+      if (file.type === 'application/pdf') {
+        const r = new FileReader();
+        r.onload = e => callback(e.target.result, file.type);
+        r.readAsDataURL(file);
+        return;
+      }
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          // 1600px mejora notablemente lectura OCR en tickets largos de súper
+          const maxDim = 1600;
+          const scale = Math.max(img.width, img.height) > maxDim ? maxDim / Math.max(img.width, img.height) : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          callback(c.toDataURL('image/jpeg', 0.84), 'image/jpeg');
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    /* ==================== CARGA Y RENDER PRINCIPAL ==================== */
+    async function cargarDatos() {
+      showLoader('Sincronizando...', 'Actualizando saldo, súper y gasolina');
+      try {
+        appData = await callGAS('obtenerDatosIniciales');
+        renderTodo();
+      } catch (e) {
+        toast(e.message || 'Error al cargar datos', 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function formatMesBonito(ym) {
+      if (!ym || !ym.includes('-')) return ym || '';
+      const [y, m] = ym.split('-');
+      const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      return `${meses[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function renderCharts() {
+      const r = appData.resumen;
+      if (chartBal) chartBal.destroy();
+      chartBal = new Chart(document.getElementById('chartBalance'), {
+        type: 'bar',
+        data: {
+          labels: ['Ingresos', 'Gastos', 'Apartado', 'Libre'],
+          datasets: [{
+            data: [r.totalIngresosMes, r.totalGastosMes, r.apartadoTotal, Math.max(0, r.saldoDisponibleReal)],
+            backgroundColor: ['#34C759', '#FF3B30', '#FF9500', '#007AFF'],
+            borderRadius: 10,
+            barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              border: { display: false },
+              grid: { color: 'rgba(60,60,67,0.08)' },
+              ticks: { font: { size: 11 }, color: '#8E8E93', callback: v => '$' + (v >= 1000 ? (v / 1000).toFixed(0) + 'k' : v) }
+            },
+            x: {
+              border: { display: false },
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '600' }, color: '#636366' }
+            }
+          }
+        }
+      });
+
+      const entries = Object.entries(appData.gastosPorCategoria || {}).sort((a, b) => b[1] - a[1]);
+      if (chartCat) chartCat.destroy();
+      chartCat = new Chart(document.getElementById('chartCategorias'), {
+        type: 'doughnut',
+        data: {
+          labels: entries.length ? entries.map(e => e[0]) : ['Sin gastos'],
+          datasets: [{
+            data: entries.length ? entries.map(e => e[1]) : [1],
+            backgroundColor: ['#007AFF', '#34C759', '#FF9500', '#FF3B30', '#AF52DE', '#5AC8FA', '#FF2D55', '#8E8E93'],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: { position: 'right', labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 10, font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function renderTodo() {
+      const r = appData.resumen;
+      document.getElementById('lblMesActual').textContent = `${formatMesBonito(appData.mesActual)} · ${appData.quincenaActual}`;
+      document.getElementById('badgeQuincenaHome').textContent = appData.quincenaActual;
+      document.getElementById('kpiSaldoReal').textContent = money(r.saldoDisponibleReal);
+      document.getElementById('kpiIngresos').textContent = money(r.totalIngresosMes);
+      document.getElementById('kpiGastos').textContent = money(r.totalGastosMes);
+      document.getElementById('kpiApartado').textContent = money(r.apartadoTotal);
+      document.getElementById('lblDeudaMini').textContent = 'Deuda: ' + money(r.deudaTotalRestante);
+      document.getElementById('kpiGasMes').textContent = money(r.gastoGasolinaMes) + ' / mes';
+      document.getElementById('homeGasMes').textContent = money(r.gastoGasolinaMes);
+
+      // Home mini insights
+      const pendientesSuper = (appData.superData.listaSuper || []).filter(i => i.estado !== 'Comprado');
+      const estSuper = pendientesSuper.reduce((s, i) => s + (i.precioEstimado * i.cantidad), 0);
+      document.getElementById('homeSuperFaltan').textContent = `${pendientesSuper.length} art.`;
+      document.getElementById('homeSuperEst').textContent = estSuper > 0 ? `Est. ${money(estSuper)}` : (pendientesSuper.length ? 'Listos para comprar' : 'Todo surtido');
+
+      const vehs = (appData.gasData && appData.gasData.vehiculos) || ['Nissan Versa V-Drive 2017'];
+      if (!vehs.includes(vehiculoActivoGas)) vehiculoActivoGas = vehs[0];
+      const bestHomeGas = appData.gasData && appData.gasData.mejorEstacionPorVehiculo && appData.gasData.mejorEstacionPorVehiculo[vehiculoActivoGas];
+      document.getElementById('homeGasMejor').textContent = bestHomeGas
+        ? `Mejor: ${bestHomeGas.mejorCosto.gasolinera} (${bestHomeGas.mejorCosto.promedioKmL.toFixed(1)} km/L)`
+        : 'Registra 2 llenos';
+
+      renderCharts();
+
+      // Movimientos
+      const rowGasto = (g, allowDelete) => `
+        <div class="py-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p class="text-[14px] font-semibold text-black truncate">${esc(g.concepto)}</p>
+            <p class="text-[12px] text-[#8E8E93] truncate">${esc(g.fecha)} · ${esc(g.categoria)}${g.metodoPago ? ' · ' + esc(g.metodoPago) : ''}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[14px] font-bold text-[#FF3B30] tabular">−${money(g.monto)}</span>
+            ${allowDelete ? `<button type="button" onclick="confirmarEliminarGasto('${escAttrJs(g.id)}')" aria-label="Eliminar gasto" class="w-7 h-7 rounded-full bg-black/5 text-[#8E8E93] hover:text-[#FF3B30] inline-flex items-center justify-center text-[13px]">×</button>` : ''}
+          </div>
+        </div>`;
+
+      document.getElementById('listaUltimosGastos').innerHTML = appData.gastos.slice(0, 5).map(g => rowGasto(g, false)).join('')
+        || '<p class="text-[#8E8E93] text-[13px] py-4 text-center">Sin movimientos este mes</p>';
+      document.getElementById('listaTodosGastos').innerHTML = appData.gastos.map(g => rowGasto(g, true)).join('')
+        || '<p class="text-[#8E8E93] text-[13px] py-5 text-center">Sin gastos registrados</p>';
+
+      document.getElementById('listaIngresos').innerHTML = (appData.ingresos || []).map(i => `
+        <div class="py-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p class="text-[14px] font-semibold text-black truncate">${esc(i.concepto)}</p>
+            <p class="text-[12px] text-[#8E8E93]">${esc(i.fecha)} · ${esc(i.quincena)}</p>
+          </div>
+          <span class="text-[14px] font-bold text-[#16A34A] tabular shrink-0">+${money(i.monto)}</span>
+        </div>`).join('') || '<p class="text-[#8E8E93] text-[13px] py-5 text-center">Sin ingresos</p>';
+
+      renderServiciosYDeudas();
+      renderSuper();
+      renderGasolina();
+    }
+
+    function renderServiciosYDeudas() {
+      document.getElementById('lblApartadoFijos').textContent = 'Pendiente: ' + money(appData.resumen.apartadoFijos);
+      document.getElementById('lblTotalDeudasTab').textContent = 'Total: ' + money(appData.resumen.deudaTotalRestante);
+
+      document.getElementById('listaFijos').innerHTML = (appData.pagosFijos || []).map(f => {
+        const pag = f.estado.toLowerCase() === 'pagado';
+        return `<div class="py-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p class="text-[14px] font-bold text-black truncate">${esc(f.servicio)}</p>
+            <p class="text-[12px] text-[#8E8E93]">${esc(f.periodicidad)} · Límite día ${esc(f.diaLimite || '—')}</p>
+            ${f.linkComprobante ? `<a href="${esc(f.linkComprobante)}" target="_blank" rel="noopener" class="text-[12px] font-medium text-[#007AFF]">Ver comprobante ↗</a>` : ''}
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[14px] font-bold tabular">${money(pag ? (f.montoReal || f.montoEstimado) : f.montoEstimado)}</p>
+            ${pag
+              ? '<span class="inline-block mt-0.5 text-[11px] font-semibold text-[#16A34A] bg-[#34C759]/12 px-2.5 py-0.5 rounded-full">Pagado</span>'
+              : `<button type="button" onclick="abrirPagoFijo('${escAttrJs(f.id)}')" class="mt-1 bg-[#007AFF] text-white text-[12px] font-semibold px-3 py-1 rounded-full">Pagar</button>`}
+          </div>
+        </div>`;
+      }).join('') || '<p class="text-[#8E8E93] text-[13px] py-4 text-center">Sin pagos fijos</p>';
+
+      document.getElementById('listaDeudas').innerHTML = (appData.deudas || []).map(d => {
+        const act = d.estado.toLowerCase() === 'activa';
+        return `<div class="py-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[14px] font-bold text-black truncate">${esc(d.acreedor)}</span>
+            <span class="text-[14px] font-bold text-[#FF3B30] tabular shrink-0">${money(d.saldoActual)}</span>
+          </div>
+          <p class="text-[12px] text-[#8E8E93]">Mín/Meta: ${money(d.pagoMinimo)}${d.notas ? ' · ' + esc(d.notas) : ''}</p>
+          ${act ? `<div class="flex gap-2 pt-1">
+            <button type="button" onclick="abrirAbonoDeuda('${escAttrJs(d.id)}', false)" class="text-[12px] font-semibold bg-[#0D1526] text-white px-3.5 py-1.5 rounded-full">Abonar</button>
+            <button type="button" onclick="abrirAbonoDeuda('${escAttrJs(d.id)}', true)" class="text-[12px] font-semibold bg-[#34C759]/15 text-[#16A34A] px-3.5 py-1.5 rounded-full">Liquidar</button>
+          </div>` : '<span class="inline-block text-[11px] font-semibold text-[#16A34A] bg-[#34C759]/12 px-2.5 py-0.5 rounded-full">Liquidada</span>'}
+        </div>`;
+      }).join('') || '<p class="text-[#8E8E93] text-[13px] py-4 text-center">Sin deudas activas</p>';
+    }
+
+    /* ==================== MÓDULO SÚPER (LISTAS, COMPARADOR, TICKETS) ==================== */
+    function renderSuper() {
+      const sd = appData.superData;
+      const listas = sd.listasNombres && sd.listasNombres.length ? sd.listasNombres : ['Súper Principal'];
+      if (!listas.includes(listaActivaSuper)) listaActivaSuper = listas[0];
+
+      // Categorías en selects
+      const catOpts = appData.categoriasSuper.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      const selCat = document.getElementById('sCategoria');
+      if (selCat.options.length === 0) selCat.innerHTML = catOpts;
+      document.getElementById('elCategoria').innerHTML = catOpts;
+      document.getElementById('elLista').innerHTML = listas.map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+      document.getElementById('listaProductosConocidos').innerHTML = sd.comparadorPrecios.map(p => `<option value="${esc(p.producto)}">`).join('');
+
+      // Pills de listas
+      document.getElementById('pillsListasSuper').innerHTML = listas.map(l => {
+        const faltan = sd.listaSuper.filter(i => i.lista === l && i.estado !== 'Comprado').length;
+        const active = l === listaActivaSuper;
+        return `<button type="button" onclick="seleccionarListaSuper('${escAttrJs(l)}')" class="ios-pill ${active ? 'active' : ''}">${esc(l)}${faltan ? ` (${faltan})` : ''}</button>`;
+      }).join('');
+
+      // Items de la lista activa
+      const itemsLista = sd.listaSuper.filter(i => i.lista === listaActivaSuper);
+      const pendientes = itemsLista.filter(i => i.estado !== 'Comprado');
+
+      // Resumen inteligente por tienda para la próxima ida
+      const porTiendaPlan = {};
+      let estTotal = 0;
+      pendientes.forEach(it => {
+        const t = it.tiendaSugerida || 'Sin historial';
+        const sub = (Number(it.precioEstimado) || 0) * (Number(it.cantidad) || 1);
+        estTotal += sub;
+        if (!porTiendaPlan[t]) porTiendaPlan[t] = { tienda: t, count: 0, est: 0 };
+        porTiendaPlan[t].count += 1;
+        porTiendaPlan[t].est += sub;
+      });
+      const planArr = Object.values(porTiendaPlan).sort((a, b) => b.count - a.count);
+
+      document.getElementById('resumenProximaIda').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[12px] font-semibold text-[#8E8E93] uppercase tracking-wide">${esc(listaActivaSuper)}</p>
+            <p class="text-[20px] font-bold text-black tabular">${pendientes.length} por comprar</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] text-[#8E8E93]">Presupuesto aprox.</p>
+            <p class="text-[18px] font-bold text-[#007AFF] tabular">${estTotal > 0 ? money(estTotal) : '—'}</p>
+          </div>
+        </div>
+        ${planArr.length ? `<div class="pt-2 border-t border-[#E5E5EA] flex flex-wrap gap-1.5">
+          ${planArr.map(p => `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${p.tienda === 'Sin historial' ? 'bg-black/5 text-[#636366]' : 'bg-[#34C759]/12 text-[#16A34A]'}">
+            ${esc(p.tienda)}: ${p.count}${p.est > 0 ? ' · ' + money(p.est) : ''}
+          </span>`).join('')}
+        </div>` : '<p class="text-[12px] text-[#8E8E93]">Agrega lo que te falta para planear tu próxima compra.</p>'}`;
+
+      // Chips frecuentes (productos que compras seguido y aún no están en esta lista)
+      const enListaNorm = new Set(itemsLista.map(i => i.producto.toLowerCase()));
+      const sugeridos = sd.comparadorPrecios.filter(p => !enListaNorm.has(p.producto.toLowerCase())).slice(0, 8);
+      const wrapFrec = document.getElementById('wrapFrecuentesSuper');
+      if (sugeridos.length) {
+        wrapFrec.classList.remove('hidden');
+        document.getElementById('chipsFrecuentes').innerHTML = sugeridos.map(p =>
+          `<button type="button" onclick="agregarRapido('${escAttrJs(p.producto)}','${escAttrJs(p.categoria)}')" class="ios-pill !text-[12px] !py-1.5 !px-3">+ ${esc(p.producto)}</button>`
+        ).join('');
+      } else {
+        wrapFrec.classList.add('hidden');
+      }
+
+      // Acordeones de lista (por categoría o por tienda recomendada)
+      const cont = document.getElementById('contenedorAcordeonSuper');
+      if (!itemsLista.length) {
+        cont.innerHTML = '<div class="ios-card p-6 text-center text-[13px] text-[#8E8E93]">Esta lista está vacía. Agrega arriba o toca una sugerencia.</div>';
+      } else {
+        const grupos = {};
+        itemsLista.forEach(it => {
+          const gKey = modoListaSuper === 'tienda' ? (it.tiendaSugerida || 'Sin historial') : (it.categoria || 'Hogar / Otros');
+          (grupos[gKey] = grupos[gKey] || []).push(it);
+        });
+        cont.innerHTML = Object.keys(grupos).sort().map(gName => {
+          const items = grupos[gName].sort((a, b) => (a.estado === 'Comprado') - (b.estado === 'Comprado'));
+          const faltan = items.filter(i => i.estado !== 'Comprado').length;
+          return `<details open class="ios-card overflow-hidden">
+            <summary class="px-4 py-3 flex items-center justify-between cursor-pointer bg-black/[0.015]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[14px] font-bold text-black truncate">${esc(gName)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${faltan ? 'bg-[#FF9500]/15 text-[#C26A00]' : 'bg-[#34C759]/15 text-[#16A34A]'}">${faltan ? faltan + ' faltan' : 'Listo'}</span>
+              </div>
+              <span class="chev text-[#8E8E93] text-[11px] transition-transform">▼</span>
+            </summary>
+            <div class="divide-y divide-[#E5E5EA]">
+              ${items.map(it => {
+                const comp = it.estado === 'Comprado';
+                const estLine = it.precioEstimado > 0 ? money(it.precioEstimado * it.cantidad) : '';
+                return `<div class="px-4 py-3 flex items-center gap-3">
+                  <button type="button" onclick="cambiarSuper('${escAttrJs(it.id)}','${comp ? 'Falta' : 'Comprado'}')" aria-label="Marcar como comprado" class="ios-check shrink-0 ${comp ? 'bg-[#34C759] text-white' : 'border-2 border-[#C7C7CC] bg-white'}">
+                    ${comp ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                  </button>
+                  <div class="min-w-0 flex-1 cursor-pointer" onclick="abrirEditarItemLista('${escAttrJs(it.id)}')">
+                    <p class="text-[14px] font-semibold ${comp ? 'line-through text-[#8E8E93]' : 'text-black'} truncate">
+                      ${esc(it.producto)} <span class="font-normal text-[#8E8E93]">· ${it.cantidad} ${esc(it.unidad)}</span>
+                    </p>
+                    <p class="text-[12px] text-[#8E8E93] truncate">
+                      ${modoListaSuper === 'tienda' ? esc(it.categoria) : esc(it.tiendaSugerida)}${estLine ? ' · ~' + estLine : ''}${it.notas ? ' · ' + esc(it.notas) : ''}
+                    </p>
+                  </div>
+                  <button type="button" onclick="abrirEditarItemLista('${escAttrJs(it.id)}')" aria-label="Editar artículo" class="text-[#8E8E93] text-[13px] px-1.5 py-1">•••</button>
+                </div>`;
+              }).join('')}
+            </div>
+          </details>`;
+        }).join('');
+      }
+
+      // Ranking de Tiendas
+      document.getElementById('listaResumenTiendas').innerHTML = (sd.resumenTiendas || []).map((t, idx) => `
+        <div class="p-3 rounded-2xl ${idx === 0 && t.productosGanados > 0 ? 'bg-[#34C759]/10 border border-[#34C759]/25' : 'bg-[#F2F2F7]'} flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[14px] font-bold text-black truncate">${esc(t.tienda)}</span>
+              ${idx === 0 && t.productosGanados > 0 ? '<span class="text-[10px] font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-full">Más barata</span>' : ''}
+            </div>
+            <p class="text-[12px] text-[#636366]">${t.tickets} ticket(s) · ${t.articulos} art.${t.productosGanados > 0 ? ` · Mejor precio en ${t.productosGanados}` : ''}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-[14px] font-bold text-black tabular">${money(t.totalGastado)}</p>
+            <p class="text-[11px] text-[#8E8E93] tabular">Prom. ${money(t.ticketPromedio)}</p>
+          </div>
+        </div>`).join('') || '<p class="text-[13px] text-[#8E8E93] text-center py-2">Escanea tickets para comparar tiendas</p>';
+
+      renderComparadorFiltrado();
+
+      // Gasto por categoría
+      const cats = Object.entries(sd.gastoSuperCategoria || {}).sort((a, b) => b[1] - a[1]);
+      document.getElementById('listaGastoCatSuper').innerHTML = cats.map(([c, m]) => `
+        <div class="py-2.5 flex items-center justify-between text-[14px]">
+          <span class="text-black">${esc(c)}</span>
+          <span class="font-bold tabular">${money(m)}</span>
+        </div>`).join('') || '<p class="text-[13px] text-[#8E8E93] text-center py-3">Sin tickets este mes</p>';
+
+      // Tickets editables (se muestra tanto en Súper > Tickets como en Gastos > Tickets)
+      const ticketsHtml = (sd.ticketsRecientes || []).map(t => `
+        <div class="ios-card p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[15px] font-bold text-black truncate">${esc(t.tienda)}</p>
+              <p class="text-[12px] text-[#8E8E93]">${esc(t.fecha)} · ${t.productos.length} producto(s)</p>
+            </div>
+            <p class="text-[16px] font-bold text-black tabular shrink-0">${money(t.total)}</p>
+          </div>
+          <p class="text-[12px] text-[#636366] line-clamp-2">${t.productos.slice(0, 4).map(p => esc(p.nombre_estandar)).join(', ')}${t.productos.length > 4 ? ` y ${t.productos.length - 4} más...` : ''}</p>
+          <div class="flex items-center justify-between pt-1.5 border-t border-[#E5E5EA]">
+            ${t.linkFoto ? `<a href="${esc(t.linkFoto)}" target="_blank" rel="noopener" class="text-[12px] font-semibold text-[#007AFF]">Ver foto ↗</a>` : '<span class="text-[12px] text-[#8E8E93]">Sin foto</span>'}
+            <button type="button" onclick="abrirEditorTicketGuardado('${escAttrJs(t.id)}')" class="text-[13px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-3 py-1 rounded-full">Corregir productos</button>
+          </div>
+        </div>`).join('') || '<div class="ios-card p-6 text-center text-[13px] text-[#8E8E93]">Aún no hay tickets escaneados</div>';
+
+      document.getElementById('listaTicketsSuper').innerHTML = ticketsHtml;
+      document.getElementById('listaTicketsGastos').innerHTML = ticketsHtml;
+    }
+
+    function renderComparadorFiltrado() {
+      if (!appData) return;
+      const q = (document.getElementById('buscarProductoPrecio').value || '').trim().toLowerCase();
+      let list = [...(appData.superData.comparadorPrecios || [])];
+
+      if (filtroPrecios === 'multi') list = list.filter(p => p.numTiendas >= 2);
+      if (filtroPrecios === 'ahorro') list = list.filter(p => p.ahorroPotencial > 0).sort((a, b) => b.ahorroPotencial - a.ahorroPotencial);
+      if (q) {
+        list = list.filter(p =>
+          p.producto.toLowerCase().includes(q) ||
+          p.categoria.toLowerCase().includes(q) ||
+          p.mejorTienda.toLowerCase().includes(q) ||
+          p.porTienda.some(t => t.tienda.toLowerCase().includes(q))
+        );
+      }
+
+      document.getElementById('listaComparadorPrecios').innerHTML = list.map(p => `
+        <div class="py-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1 cursor-pointer" onclick="abrirDetalleProducto('${escAttrJs(p.key)}')">
+            <p class="text-[14px] font-semibold text-black truncate">${esc(p.producto)}</p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+              <span class="text-[11px] font-semibold text-[#16A34A] bg-[#34C759]/12 px-2 py-0.5 rounded-full">Mejor: ${esc(p.mejorTienda)}</span>
+              ${p.ahorroPct > 0 ? `<span class="text-[11px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-2 py-0.5 rounded-full">Ahorras ${p.ahorroPct}%</span>` : ''}
+              <span class="text-[11px] text-[#8E8E93]">${p.numTiendas} tienda(s)</span>
+            </div>
+          </div>
+          <div class="text-right shrink-0 flex items-center gap-2">
+            <div class="cursor-pointer" onclick="abrirDetalleProducto('${escAttrJs(p.key)}')">
+              <p class="text-[15px] font-bold text-[#16A34A] tabular">${money(p.mejorPrecio)}</p>
+              ${p.numTiendas > 1 ? `<p class="text-[11px] text-[#8E8E93] line-through tabular">${money(p.peorPrecio)}</p>` : `<p class="text-[11px] text-[#8E8E93]">${esc(p.ultimaFecha)}</p>`}
+            </div>
+            <button type="button" onclick="agregarRapido('${escAttrJs(p.producto)}','${escAttrJs(p.categoria)}')" aria-label="Agregar a lista" class="w-8 h-8 rounded-full bg-[#007AFF]/10 text-[#007AFF] font-bold text-[16px] inline-flex items-center justify-center">+</button>
+          </div>
+        </div>`).join('') || '<p class="text-[13px] text-[#8E8E93] text-center py-5">Sin resultados para tu búsqueda</p>';
+    }
+
+    function abrirDetalleProducto(key) {
+      const p = appData.superData.comparadorPrecios.find(x => x.key === key);
+      if (!p) return;
+      document.getElementById('titleDetProd').textContent = p.producto;
+      document.getElementById('bodyDetalleProducto').innerHTML = `
+        <div class="ios-card p-4 flex items-center justify-between">
+          <div>
+            <p class="text-[12px] text-[#8E8E93]">Te conviene comprarlo en</p>
+            <p class="text-[20px] font-bold text-[#16A34A]">${esc(p.mejorTienda)}</p>
+            <p class="text-[12px] text-[#636366] mt-0.5">${esc(p.categoria)} · Comprado ${p.veces} vez/veces</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[24px] font-bold text-[#16A34A] tabular">${money(p.mejorPrecio)}</p>
+            ${p.ahorroPotencial > 0 ? `<p class="text-[12px] font-semibold text-[#007AFF]">Ahorras ${money(p.ahorroPotencial)} (${p.ahorroPct}%)</p>` : ''}
+          </div>
+        </div>
+        <div class="ios-card px-4 py-1 divide-y divide-[#E5E5EA]">
+          ${p.porTienda.map((t, idx) => `
+            <div class="py-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[14px] font-bold text-black">${esc(t.tienda)}</span>
+                  ${idx === 0 ? '<span class="text-[10px] font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-full">Más barato</span>' : ''}
+                </div>
+                <p class="text-[12px] text-[#8E8E93]">Última compra: ${esc(t.ultimaFecha)} · ${t.compras} vez/veces · Prom. ${money(t.promedio)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-[16px] font-bold tabular ${idx === 0 ? 'text-[#16A34A]' : 'text-black'}">${money(t.ultimoPrecio)}</p>
+                ${idx > 0 ? `<p class="text-[11px] text-[#FF3B30] tabular">+${money(t.ultimoPrecio - p.mejorPrecio)}</p>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>
+        <button type="button" onclick="cerrarModal('modalDetalleProducto'); agregarRapido('${escAttrJs(p.producto)}','${escAttrJs(p.categoria)}')" class="ios-btn-primary w-full text-[16px]">
+          + Agregar a "${esc(listaActivaSuper)}"
+        </button>`;
+      abrirModal('modalDetalleProducto');
+    }
+
+    function seleccionarListaSuper(nombre) {
+      listaActivaSuper = nombre;
+      renderSuper();
+    }
+
+    function abrirModalNuevaLista() {
+      document.getElementById('nlNombre').value = '';
+      const wrapDel = document.getElementById('wrapEliminarListaActual');
+      if (listaActivaSuper !== 'Súper Principal') {
+        wrapDel.classList.remove('hidden');
+        wrapDel.querySelector('button').textContent = `Eliminar lista "${listaActivaSuper}"`;
+      } else {
+        wrapDel.classList.add('hidden');
+      }
+      abrirModal('modalNuevaLista');
+    }
+
+    async function crearNuevaListaSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nlNombre').value.trim();
+      if (!nombre) return;
+      cerrarModal('modalNuevaLista');
+      showLoader('Creando lista...');
+      try {
+        appData = await callGAS('crearListaSuper', nombre);
+        listaActivaSuper = nombre;
+        renderTodo();
+        toast(`Lista "${nombre}" creada`, 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function eliminarListaActual() {
+      if (listaActivaSuper === 'Súper Principal') return;
+      if (!confirm(`¿Eliminar la lista "${listaActivaSuper}" y sus artículos?`)) return;
+      cerrarModal('modalNuevaLista');
+      showLoader('Eliminando lista...');
+      try {
+        appData = await callGAS('eliminarListaSuper', listaActivaSuper);
+        listaActivaSuper = 'Súper Principal';
+        renderTodo();
+        toast('Lista eliminada');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function abrirEditarItemLista(id) {
+      const it = appData.superData.listaSuper.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('elId').value = it.id;
+      document.getElementById('elProducto').value = it.producto;
+      document.getElementById('elCantidad').value = it.cantidad;
+      document.getElementById('elUnidad').value = it.unidad || 'pza';
+      document.getElementById('elCategoria').value = it.categoria;
+      document.getElementById('elLista').value = it.lista;
+      document.getElementById('elNotas').value = it.notas || '';
+      abrirModal('modalEditarItemLista');
+    }
+
+    async function guardarEdicionItemLista(e) {
+      e.preventDefault();
+      cerrarModal('modalEditarItemLista');
+      showLoader('Actualizando artículo...');
+      try {
+        appData = await callGAS('editarItemSuper', {
+          id: document.getElementById('elId').value,
+          producto: document.getElementById('elProducto').value,
+          cantidad: document.getElementById('elCantidad').value,
+          unidad: document.getElementById('elUnidad').value,
+          categoria: document.getElementById('elCategoria').value,
+          lista: document.getElementById('elLista').value,
+          notas: document.getElementById('elNotas').value
+        });
+        renderTodo();
+        toast('Artículo actualizado', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function eliminarItemListaDesdeModal() {
+      const id = document.getElementById('elId').value;
+      cerrarModal('modalEditarItemLista');
+      showLoader('Quitando artículo...');
+      try {
+        appData = await callGAS('eliminarItemSuper', id);
+        renderTodo();
+        toast('Quitado de la lista');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function autocompletarCategoriaSuper() {
+      const v = document.getElementById('sProducto').value.trim().toLowerCase();
+      const m = appData && appData.superData.comparadorPrecios.find(p => p.producto.toLowerCase() === v);
+      if (m) document.getElementById('sCategoria').value = m.categoria;
+    }
+
+    async function enviarItemSuper(e) {
+      e.preventDefault();
+      showLoader('Agregando...');
+      try {
+        appData = await callGAS('agregarAListaSuper', {
+          lista: listaActivaSuper,
+          producto: document.getElementById('sProducto').value,
+          categoria: document.getElementById('sCategoria').value,
+          cantidad: document.getElementById('sCantidad').value,
+          unidad: document.getElementById('sUnidad').value
+        });
+        renderTodo();
+        e.target.reset();
+        document.getElementById('sCantidad').value = 1;
+        toast('Agregado a ' + listaActivaSuper, 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function agregarRapido(prod, cat) {
+      showLoader('Agregando...');
+      try {
+        appData = await callGAS('agregarAListaSuper', {
+          lista: listaActivaSuper,
+          producto: prod,
+          categoria: cat,
+          cantidad: 1,
+          unidad: 'pza'
+        });
+        renderTodo();
+        toast(`${prod} → ${listaActivaSuper}`, 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function cambiarSuper(id, estado) {
+      try {
+        appData = await callGAS('cambiarEstadoItemSuper', id, estado);
+        renderTodo();
+      } catch (err) {
+        toast(err.message, 'err');
+      }
+    }
+
+    async function limpiarComprados() {
+      if (!confirm(`¿Quitar los productos ya comprados de "${listaActivaSuper}"?`)) return;
+      showLoader('Limpiando lista...');
+      try {
+        appData = await callGAS('limpiarCompradosSuper', listaActivaSuper);
+        renderTodo();
+        toast('Comprados eliminados');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function copiarListaSuper() {
+      const items = (appData.superData.listaSuper || []).filter(i => i.lista === listaActivaSuper && i.estado !== 'Comprado');
+      if (!items.length) { toast('No hay artículos pendientes para copiar'); return; }
+      const lines = [`🛒 *${listaActivaSuper}* (${items.length} art.)`];
+      items.forEach(it => {
+        const tienda = it.tiendaSugerida && it.tiendaSugerida !== 'Sin historial' ? ` — ${it.tiendaSugerida}` : '';
+        const est = it.precioEstimado > 0 ? ` (~${money(it.precioEstimado * it.cantidad)})` : '';
+        lines.push(`☐ ${it.producto} (${it.cantidad} ${it.unidad})${tienda}${est}`);
+      });
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        toast('Lista copiada para WhatsApp / Notas', 'ok');
+      } catch (e) {
+        toast('No se pudo acceder al portapapeles', 'err');
+      }
+    }
+
+    /* ==================== ESCANEO Y EDITOR INTERACTIVO DE TICKETS ==================== */
+    function iniciarEscaneoTicket(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showLoader('Leyendo ticket con Gemini IA...', 'Decodificando productos y precios');
+      comprimirImagen(file, async (b64, mime) => {
+        try {
+          const res = await callGAS('analizarTicketConGemini', b64, mime);
+          ticketEditState = {
+            mode: 'new',
+            id: '',
+            tienda: res.tienda || '',
+            fecha: res.fecha || hoyLocalISO(),
+            total: Number(res.total) || 0,
+            categoria_general: res.categoria_general || 'Súper',
+            metodoPago: res.metodo_pago || 'Débito',
+            advertencias: res.advertencias || [],
+            productos: (res.productos || []).map(p => ({ ...p })),
+            fotoBase64: b64,
+            fotoMime: mime,
+            linkFoto: ''
+          };
+          poblarEditorTicket();
+          abrirModal('modalTicket');
+        } catch (err) {
+          toast(err.message || 'No se pudo analizar el ticket', 'err');
+        } finally {
+          hideLoader();
+        }
+      });
+      e.target.value = '';
+    }
+
+    function abrirEditorTicketGuardado(idTicket) {
+      const t = (appData.superData.ticketsRecientes || []).find(x => x.id === idTicket);
+      if (!t) return;
+      ticketEditState = {
+        mode: 'edit',
+        id: t.id,
+        tienda: t.tienda || '',
+        fecha: t.fecha || hoyLocalISO(),
+        total: Number(t.total) || 0,
+        categoria_general: 'Súper',
+        metodoPago: 'Débito',
+        advertencias: [],
+        productos: (t.productos || []).map(p => ({ ...p })),
+        fotoBase64: '',
+        fotoMime: '',
+        linkFoto: t.linkFoto || ''
+      };
+      poblarEditorTicket();
+      abrirModal('modalTicket');
+    }
+
+    function poblarEditorTicket() {
+      const st = ticketEditState;
+      document.getElementById('titleTicket').textContent = st.mode === 'edit' ? 'Corregir Ticket' : 'Revisar Ticket IA';
+      document.getElementById('btnGuardarTicketMain').textContent = st.mode === 'edit'
+        ? 'Guardar correcciones'
+        : 'Guardar ticket y actualizar Súper';
+      document.getElementById('btnEliminarTicket').classList.toggle('hidden', st.mode !== 'edit');
+
+      document.getElementById('tpTienda').value = st.tienda || '';
+      document.getElementById('tpFecha').value = st.fecha || hoyLocalISO();
+      document.getElementById('tpTotal').value = st.total || '';
+      document.getElementById('tpCategoria').value = st.categoria_general || 'Súper';
+      document.getElementById('tpMetodo').value = st.metodoPago || 'Débito';
+
+      const fotoWrap = document.getElementById('tpFotoWrap');
+      const linkWrap = document.getElementById('tpLinkDriveWrap');
+      if (st.fotoBase64) {
+        const img = document.getElementById('tpFotoImg');
+        img.src = st.fotoBase64;
+        img.classList.remove('w-full', 'h-auto', 'max-h-96');
+        img.classList.add('w-16', 'h-16');
+        fotoWrap.classList.remove('hidden');
+        linkWrap.classList.add('hidden');
+      } else if (st.linkFoto) {
+        document.getElementById('tpLinkDrive').href = st.linkFoto;
+        linkWrap.classList.remove('hidden');
+        fotoWrap.classList.add('hidden');
+      } else {
+        fotoWrap.classList.add('hidden');
+        linkWrap.classList.add('hidden');
+      }
+
+      renderLineasTicket();
+    }
+
+    function toggleZoomFotoTicket() {
+      const img = document.getElementById('tpFotoImg');
+      const expanded = img.classList.contains('w-full');
+      if (expanded) {
+        img.classList.remove('w-full', 'h-auto', 'max-h-96');
+        img.classList.add('w-16', 'h-16');
+      } else {
+        img.classList.remove('w-16', 'h-16');
+        img.classList.add('w-full', 'h-auto', 'max-h-96');
+      }
+    }
+
+    function renderLineasTicket() {
+      const prods = ticketEditState.productos;
+      const cats = appData ? appData.categoriasSuper : ['Despensa / Abarrotes', 'Lácteos y Huevo', 'Bebidas', 'Botanas / Antojos', 'Limpieza / Hogar', 'Higiene Personal', 'Hogar / Otros'];
+      const units = ['pza', 'kg', 'g', 'L', 'ml', 'paq', 'bolsa', 'caja'];
+      const container = document.getElementById('tpProductosEditor');
+
+      if (!prods.length) {
+        container.innerHTML = '<div class="ios-card p-5 text-center text-[13px] text-[#8E8E93]">Sin productos desglosados. Toca <b>+ Producto</b> si quieres agregar artículos.</div>';
+      } else {
+        container.innerHTML = prods.map((p, idx) => `
+          <div class="ios-card p-3 space-y-2">
+            <div class="flex items-start gap-2">
+              <div class="flex-1 min-w-0">
+                <input type="text" id="tp_nom_${idx}" name="tp_nom_${idx}" aria-label="Nombre del producto ${idx + 1}" list="listaProductosConocidos" value="${esc(p.nombre_estandar)}" oninput="editarCampoProdTicket(${idx},'nombre_estandar',this.value)" placeholder="Nombre estándar del producto" class="ios-input-white !py-2 !min-h-[40px] font-semibold">
+                ${p.nombre_ticket && p.nombre_ticket !== p.nombre_estandar ? `<p class="text-[11px] text-[#8E8E93] mt-0.5 px-1 truncate">En ticket: ${esc(p.nombre_ticket)}</p>` : ''}
+              </div>
+              <button type="button" onclick="eliminarLineaProdTicket(${idx})" aria-label="Quitar producto" class="w-9 h-9 rounded-xl bg-[#FF3B30]/10 text-[#FF3B30] font-bold text-[18px] shrink-0 inline-flex items-center justify-center">×</button>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <div class="col-span-3">
+                <label for="tp_cant_${idx}" class="block text-[10px] font-semibold text-[#8E8E93] mb-0.5">Cant.</label>
+                <input id="tp_cant_${idx}" name="tp_cant_${idx}" type="number" step="0.01" min="0.01" value="${p.cantidad}" oninput="editarCampoProdTicket(${idx},'cantidad',this.value)" class="ios-input-white !px-2 !py-1.5 !min-h-[38px] tabular text-center">
+              </div>
+              <div class="col-span-3">
+                <label for="tp_unid_${idx}" class="block text-[10px] font-semibold text-[#8E8E93] mb-0.5">Unid.</label>
+                <select id="tp_unid_${idx}" name="tp_unid_${idx}" onchange="editarCampoProdTicket(${idx},'unidad',this.value)" class="ios-input-white !px-1.5 !py-1.5 !min-h-[38px] !text-[14px]">
+                  ${units.map(u => `<option value="${u}" ${p.unidad === u ? 'selected' : ''}>${u}</option>`).join('')}
+                </select>
+              </div>
+              <div class="col-span-3">
+                <label for="tp_pu_${idx}" class="block text-[10px] font-semibold text-[#8E8E93] mb-0.5">P. Unit</label>
+                <input id="tp_pu_${idx}" name="tp_pu_${idx}" type="number" step="0.01" min="0" value="${p.precio_unitario}" oninput="editarCampoProdTicket(${idx},'precio_unitario',this.value)" class="ios-input-white !px-2 !py-1.5 !min-h-[38px] tabular">
+              </div>
+              <div class="col-span-3">
+                <label for="tp_imp_${idx}" class="block text-[10px] font-semibold text-[#8E8E93] mb-0.5">Importe</label>
+                <input id="tp_imp_${idx}" name="tp_imp_${idx}" type="number" step="0.01" min="0" value="${p.importe}" oninput="editarCampoProdTicket(${idx},'importe',this.value)" class="ios-input-white !px-2 !py-1.5 !min-h-[38px] tabular font-bold">
+              </div>
+            </div>
+            <select id="tp_cat_${idx}" name="tp_cat_${idx}" aria-label="Categoría del producto ${idx + 1}" onchange="editarCampoProdTicket(${idx},'categoria',this.value)" class="ios-input-white !py-1.5 !min-h-[38px] !text-[14px] text-[#636366]">
+              ${cats.map(c => `<option value="${esc(c)}" ${p.categoria === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>`).join('');
+      }
+      actualizarResumenTicket();
+    }
+
+    function editarCampoProdTicket(idx, field, val) {
+      const p = ticketEditState.productos[idx];
+      if (!p) return;
+      if (field === 'cantidad' || field === 'precio_unitario' || field === 'importe') {
+        const num = parseFloat(val) || 0;
+        p[field] = num;
+        if (field === 'cantidad' || field === 'precio_unitario') {
+          p.importe = Math.round(p.cantidad * p.precio_unitario * 100) / 100;
+          const cards = document.getElementById('tpProductosEditor').children;
+          if (cards[idx]) {
+            const inputs = cards[idx].querySelectorAll('input[type="number"]');
+            if (inputs[2]) inputs[2].value = p.importe;
+          }
+        } else if (field === 'importe' && p.cantidad > 0) {
+          p.precio_unitario = Math.round((p.importe / p.cantidad) * 100) / 100;
+          const cards = document.getElementById('tpProductosEditor').children;
+          if (cards[idx]) {
+            const inputs = cards[idx].querySelectorAll('input[type="number"]');
+            if (inputs[1]) inputs[1].value = p.precio_unitario;
+          }
+        }
+      } else {
+        p[field] = val;
+      }
+      actualizarResumenTicket();
+    }
+
+    function agregarLineaProductoTicket() {
+      ticketEditState.productos.push({
+        nombre_ticket: '',
+        nombre_estandar: '',
+        categoria: 'Despensa / Abarrotes',
+        cantidad: 1,
+        unidad: 'pza',
+        precio_unitario: 0,
+        importe: 0
+      });
+      renderLineasTicket();
+      const container = document.getElementById('tpProductosEditor');
+      const last = container.lastElementChild;
+      if (last) {
+        last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const inp = last.querySelector('input[type="text"]');
+        if (inp) inp.focus();
+      }
+    }
+
+    function eliminarLineaProdTicket(idx) {
+      ticketEditState.productos.splice(idx, 1);
+      renderLineasTicket();
+    }
+
+    function igualarTotalASumaTicket() {
+      const suma = Math.round(ticketEditState.productos.reduce((s, p) => s + (Number(p.importe) || 0), 0) * 100) / 100;
+      document.getElementById('tpTotal').value = suma;
+      actualizarResumenTicket();
+    }
+
+    function actualizarResumenTicket() {
+      const prods = ticketEditState.productos;
+      const suma = Math.round(prods.reduce((s, p) => s + (Number(p.importe) || 0), 0) * 100) / 100;
+      const total = parseFloat(document.getElementById('tpTotal').value) || 0;
+      const diff = Math.round((total - suma) * 100) / 100;
+
+      document.getElementById('tpCountProds').textContent = prods.length;
+      document.getElementById('tpSumaInfo').textContent = `Suma de líneas: ${money(suma)}`;
+
+      const alertas = [...(ticketEditState.advertencias || [])];
+      const alertaEl = document.getElementById('tpAlertas');
+      if (prods.length > 0 && total > 0 && Math.abs(diff) > 1) {
+        alertaEl.classList.remove('hidden');
+        alertaEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span>Diferencia de <strong>${money(Math.abs(diff))}</strong> entre el total (${money(total)}) y la suma de productos (${money(suma)}).</span>
+            <button type="button" onclick="igualarTotalASumaTicket()" class="shrink-0 bg-[#FF9500] text-white font-semibold px-2.5 py-1 rounded-lg">Usar suma</button>
+          </div>
+          ${alertas.map(a => `<p>• ${esc(a)}</p>`).join('')}`;
+      } else if (alertas.length) {
+        alertaEl.classList.remove('hidden');
+        alertaEl.innerHTML = alertas.map(a => `<p>• ${esc(a)}</p>`).join('');
+      } else {
+        alertaEl.classList.add('hidden');
+      }
+    }
+
+    function cerrarEditorTicket() {
+      cerrarModal('modalTicket');
+      ticketEditState = null;
+    }
+
+    async function guardarEditorTicket() {
+      const st = ticketEditState;
+      if (!st) return;
+      const tienda = document.getElementById('tpTienda').value.trim();
+      const fecha = document.getElementById('tpFecha').value || hoyLocalISO();
+      const total = parseFloat(document.getElementById('tpTotal').value) || 0;
+      if (!tienda) { toast('Escribe el nombre de la tienda', 'err'); return; }
+
+      const prodsLimpios = st.productos.filter(p => (p.nombre_estandar || '').trim() && Number(p.cantidad) > 0);
+      const payload = {
+        id: st.id,
+        tienda,
+        fecha,
+        total,
+        categoria_general: document.getElementById('tpCategoria').value,
+        metodoPago: document.getElementById('tpMetodo').value,
+        productos: prodsLimpios,
+        fotoBase64: st.fotoBase64,
+        fotoMime: st.fotoMime
+      };
+
+      cerrarModal('modalTicket');
+      showLoader(st.mode === 'edit' ? 'Guardando correcciones...' : 'Guardando ticket...', 'Actualizando historial y lista del súper');
+      try {
+        if (st.mode === 'edit') {
+          appData = await callGAS('actualizarTicketGuardado', payload);
+          renderTodo();
+          toast('Ticket corregido y precios actualizados', 'ok');
+        } else {
+          appData = await callGAS('guardarTicketEscaneado', payload);
+          renderTodo();
+          const msg = appData.marcadosComprados > 0
+            ? `Ticket guardado · ${appData.marcadosComprados} marcados en Súper`
+            : 'Ticket guardado correctamente';
+          toast(msg, 'ok');
+        }
+        ticketEditState = null;
+      } catch (err) {
+        toast(err.message || 'Error al guardar ticket', 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function confirmarEliminarTicket() {
+      if (!ticketEditState || !ticketEditState.id) return;
+      if (!confirm('¿Eliminar este ticket, sus productos y el gasto asociado?')) return;
+      const id = ticketEditState.id;
+      cerrarModal('modalTicket');
+      showLoader('Eliminando ticket...');
+      try {
+        appData = await callGAS('eliminarTicketGuardado', id);
+        renderTodo();
+        ticketEditState = null;
+        toast('Ticket eliminado');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    /* ==================== MÓDULO GASOLINA ==================== */
+    function renderGasolina() {
+      const gd = appData.gasData || { vehiculos: ['Nissan Versa V-Drive 2017', 'Moto Ayuntamiento'], cargasGasolina: [], ultimosOdometros: {}, comparativaPorVehiculo: {}, mejorEstacionPorVehiculo: {}, ultimoRendimientoPorVehiculo: {} };
+      const vehs = gd.vehiculos.length ? gd.vehiculos : ['Nissan Versa V-Drive 2017', 'Moto Ayuntamiento'];
+      if (!vehs.includes(vehiculoActivoGas)) vehiculoActivoGas = vehs[0];
+
+      // Pills selector de vehículo
+      document.getElementById('pillsVehiculosGas').innerHTML = vehs.map(v =>
+        `<button type="button" onclick="seleccionarVehiculoGas('${escAttrJs(v)}')" class="ios-pill ${v === vehiculoActivoGas ? 'active' : ''}">${esc(v)}</button>`
+      ).join('');
+
+      // Sync select en formulario
+      const selV = document.getElementById('cVehiculo');
+      selV.innerHTML = vehs.map(v => `<option value="${esc(v)}" ${v === vehiculoActivoGas ? 'selected' : ''}>${esc(v)}</option>`).join('');
+
+      document.getElementById('lblRankingVeh').textContent = vehiculoActivoGas;
+
+      // Datalist gasolineras conocidas
+      const todasEst = new Set();
+      Object.values(gd.comparativaPorVehiculo || {}).forEach(arr => arr.forEach(s => todasEst.add(s.gasolinera)));
+      ['Pemex', 'Mobil', 'Shell', 'BP', 'G500', 'OXXO Gas', 'Repsol', 'Costco'].forEach(s => todasEst.add(s));
+      document.getElementById('listaEstaciones').innerHTML = Array.from(todasEst).map(s => `<option value="${esc(s)}">`).join('');
+
+      // Tarjeta Decisión
+      const decision = gd.mejorEstacionPorVehiculo && gd.mejorEstacionPorVehiculo[vehiculoActivoGas];
+      const ultRend = gd.ultimoRendimientoPorVehiculo && gd.ultimoRendimientoPorVehiculo[vehiculoActivoGas];
+      const compVeh = (gd.comparativaPorVehiculo && gd.comparativaPorVehiculo[vehiculoActivoGas]) || [];
+      const cargasVeh = (gd.cargasGasolina || []).filter(c => c.vehiculo === vehiculoActivoGas);
+
+      const cardDec = document.getElementById('cardDecisionGas');
+      if (decision) {
+        cardDec.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] uppercase tracking-wider text-white/65 font-semibold truncate">Mejor opción · ${esc(vehiculoActivoGas)}</span>
+            <span class="text-[11px] font-semibold bg-[#34C759]/25 text-[#6EE7B7] px-2.5 py-0.5 rounded-full shrink-0 whitespace-nowrap">Confianza: ${esc(decision.mejorCosto.confiabilidad)}</span>
+          </div>
+          <div>
+            <p class="text-[26px] font-bold tracking-tight leading-tight">${esc(decision.mejorCosto.gasolinera)}</p>
+            <p class="text-[13px] text-white/75 mt-0.5">
+              ${decision.ahorroPor500Km > 0
+                ? `Ahorras ~${money(decision.ahorroPor500Km)} cada 500 km frente a ${esc(decision.peorCosto.gasolinera)}`
+                : 'Mejor costo real por kilómetro recorrido'}
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/10">
+            <div>
+              <span class="text-[11px] text-white/55 block">Rendimiento</span>
+              <span class="text-[15px] font-bold text-[#34D399] tabular">${decision.mejorCosto.promedioKmL.toFixed(2)} km/L</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-white/55 block">Costo real</span>
+              <span class="text-[15px] font-bold text-white tabular">${money(decision.mejorCosto.promedioCostoKm)}/km</span>
+            </div>
+            <div>
+              <span class="text-[11px] text-white/55 block">Último tanque</span>
+              <span class="text-[15px] font-bold text-[#60A5FA] tabular">${ultRend ? ultRend.kmPorLitro.toFixed(1) + ' km/L' : '—'}</span>
+            </div>
+          </div>`;
+      } else {
+        cardDec.innerHTML = `
+          <span class="text-[11px] uppercase tracking-wider text-white/65 font-semibold">Análisis · ${esc(vehiculoActivoGas)}</span>
+          <p class="text-[20px] font-bold leading-snug">${cargasVeh.length === 0 ? 'Registra tu primer tanque lleno' : 'Listo para medir tu próximo tanque'}</p>
+          <p class="text-[13px] text-white/70">${cargasVeh.length === 0
+            ? 'Guarda una carga con tanque lleno y odómetro actual como punto de partida. En tu siguiente lleno verás qué gasolinera te rinde más.'
+            : `Ya tenemos tu carga base (${gd.ultimosOdometros[vehiculoActivoGas] || '—'} km). Cuando vuelvas a llenar el tanque te diremos exactamente cuántos km/L te dio ${esc(cargasVeh[0].gasolinera)}.`}</p>`;
+      }
+
+      // Ranking de estaciones
+      document.getElementById('tablaComparativaGas').innerHTML = compVeh.map((s, idx) => {
+        const esGanadora = idx === 0 && s.promedioKmL > 0;
+        return `<div class="p-3 rounded-2xl ${esGanadora ? 'bg-[#34C759]/10 border border-[#34C759]/25' : 'bg-[#F2F2F7]'} space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[14px] font-bold text-black truncate">${esc(s.gasolinera)}</span>
+              ${esGanadora ? '<span class="text-[10px] font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-full shrink-0">Conviene más</span>' : ''}
+            </div>
+            <span class="text-[12px] font-semibold text-[#636366] tabular shrink-0">${money(s.precioPromedioLitro)}/L</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-[12px]">
+            <div>
+              <span class="text-[#8E8E93] block text-[11px]">Rendimiento</span>
+              <span class="font-bold tabular ${s.promedioKmL > 0 ? 'text-[#16A34A]' : 'text-[#8E8E93]'}">${s.promedioKmL > 0 ? s.promedioKmL.toFixed(2) + ' km/L' : 'Sin ciclo'}</span>
+            </div>
+            <div>
+              <span class="text-[#8E8E93] block text-[11px]">Costo / km</span>
+              <span class="font-bold tabular text-black">${s.promedioCostoKm > 0 ? money(s.promedioCostoKm) : '—'}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[#8E8E93] block text-[11px]">Mediciones</span>
+              <span class="font-semibold text-[#636366]">${s.ciclosMedidos} ciclo(s) · ${s.cargas}x</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('') || '<p class="text-[13px] text-[#8E8E93] text-center py-3">Sin cargas registradas para este vehículo</p>';
+
+      // Historial
+      document.getElementById('listaCargasGas').innerHTML = cargasVeh.map(c => {
+        let badge = '';
+        if (c.estadoMedicion === 'medido' || c.estadoMedicion === 'inicial_ref') {
+          badge = `<span class="text-[11px] font-semibold text-[#16A34A] bg-[#34C759]/12 px-2 py-0.5 rounded-full">${c.kmPorLitro.toFixed(2)} km/L · Evaluó ${esc(c.gasolineraEvaluada)}</span>`;
+        } else if (c.estadoMedicion === 'base_lleno') {
+          badge = '<span class="text-[11px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-2 py-0.5 rounded-full">Base tanque lleno</span>';
+        } else if (c.estadoMedicion === 'mezcla') {
+          badge = `<span class="text-[11px] font-semibold text-[#FF9500] bg-[#FF9500]/12 px-2 py-0.5 rounded-full">${c.kmPorLitro.toFixed(2)} km/L · Mezcla</span>`;
+        } else {
+          badge = '<span class="text-[11px] font-semibold text-[#8E8E93] bg-black/5 px-2 py-0.5 rounded-full">Carga parcial</span>';
+        }
+        return `<div class="py-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[14px] font-bold text-black">${esc(c.gasolinera)}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-[14px] font-bold tabular">${money(c.totalPagado)}</span>
+              <button type="button" onclick="confirmarEliminarGas('${escAttrJs(c.id)}')" aria-label="Eliminar carga" class="w-7 h-7 rounded-full bg-black/5 text-[#8E8E93] hover:text-[#FF3B30] inline-flex items-center justify-center text-[13px]">×</button>
+            </div>
+          </div>
+          <p class="text-[12px] text-[#8E8E93] tabular">${esc(c.fecha)} · ${c.litros} L (${money(c.precioLitro)}/L) · Odo ${c.odometroInicial || '—'} → ${c.odometroFinal} km</p>
+          <div class="flex items-center justify-between pt-0.5">
+            ${badge}
+            ${c.linkFoto ? `<a href="${esc(c.linkFoto)}" target="_blank" rel="noopener" class="text-[12px] font-semibold text-[#007AFF]">Odómetro ↗</a>` : ''}
+          </div>
+        </div>`;
+      }).join('') || '<p class="text-[13px] text-[#8E8E93] text-center py-4">Sin historial todavía</p>';
+
+      actualizarRefOdometro();
+    }
+
+    function seleccionarVehiculoGas(veh) {
+      vehiculoActivoGas = veh;
+      renderGasolina();
+    }
+
+    function onChangeVehiculoForm() {
+      vehiculoActivoGas = document.getElementById('cVehiculo').value;
+      renderGasolina();
+    }
+
+    function actualizarRefOdometro() {
+      const veh = document.getElementById('cVehiculo').value || vehiculoActivoGas;
+      const ult = appData && appData.gasData && appData.gasData.ultimosOdometros ? appData.gasData.ultimosOdometros[veh] : null;
+      document.getElementById('refOdoAnterior').textContent = ult ? `Último: ${ult} km` : '1ra carga (base)';
+      document.getElementById('cOdoInicial').value = ult || '';
+      actualizarPreviewGas();
+    }
+
+    function actualizarPreviewGas() {
+      const odoIni = parseFloat(document.getElementById('cOdoInicial').value) || 0;
+      const odoFin = parseFloat(document.getElementById('cOdoFinal').value) || 0;
+      const litros = parseFloat(document.getElementById('cLitros').value) || 0;
+      const total = parseFloat(document.getElementById('cTotal').value) || 0;
+      const lleno = document.getElementById('cTanqueLleno').value === 'Sí';
+      const box = document.getElementById('gasLivePreview');
+
+      if (litros > 0 && total > 0) {
+        const pxL = total / litros;
+        const km = odoFin > odoIni && odoIni > 0 ? (odoFin - odoIni) : 0;
+        box.classList.remove('hidden');
+        document.getElementById('gasLiveLeft').textContent = `${money(pxL)}/L${km > 0 ? ` · ${km.toFixed(0)} km` : ''}`;
+        document.getElementById('gasLiveRight').textContent = (lleno && km > 0)
+          ? `~${(km / litros).toFixed(2)} km/L`
+          : (lleno ? 'Carga base' : 'Se acumula al sig. lleno');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function escanearTicketGasolina(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showLoader('Leyendo ticket de gasolina...', 'Extrayendo litros, monto y estación');
+      comprimirImagen(file, async (b64, mime) => {
+        try {
+          const res = await callGAS('analizarFotoGasolinaConGemini', b64, mime);
+          if (res.gasolinera) document.getElementById('cGasolinera').value = res.gasolinera;
+          if (res.fecha) document.getElementById('cFecha').value = res.fecha;
+          if (res.litros > 0) document.getElementById('cLitros').value = res.litros;
+          if (res.total_pagado > 0) document.getElementById('cTotal').value = res.total_pagado;
+          if (res.odometro_km > 0) document.getElementById('cOdoFinal').value = res.odometro_km;
+          if (res.notas) document.getElementById('cNotas').value = res.notas;
+          fotoGasBase64 = b64;
+          fotoGasMime = mime;
+          document.getElementById('previewFoto').src = b64;
+          document.getElementById('previewFotoWrap').classList.remove('hidden');
+          actualizarPreviewGas();
+          toast('Datos extraídos, revisa el odómetro y guarda', 'ok');
+        } catch (err) {
+          toast(err.message, 'err');
+        } finally {
+          hideLoader();
+        }
+      });
+      e.target.value = '';
+    }
+
+    function procesarFotoOdometro(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      comprimirImagen(f, (b64, mime) => {
+        fotoGasBase64 = b64;
+        fotoGasMime = mime;
+        document.getElementById('previewFoto').src = b64;
+        document.getElementById('previewFotoWrap').classList.remove('hidden');
+      });
+    }
+
+    function limpiarFotoGas() {
+      fotoGasBase64 = '';
+      document.getElementById('cFotoInput').value = '';
+      document.getElementById('previewFotoWrap').classList.add('hidden');
+    }
+
+    async function enviarGasolina(e) {
+      e.preventDefault();
+      showLoader('Guardando carga...', 'Recalculando rendimiento por estación');
+      try {
+        appData = await callGAS('registrarCargaGasolina', {
+          fecha: document.getElementById('cFecha').value,
+          vehiculo: document.getElementById('cVehiculo').value,
+          gasolinera: document.getElementById('cGasolinera').value,
+          odometroInicial: document.getElementById('cOdoInicial').value,
+          odometroFinal: document.getElementById('cOdoFinal').value,
+          litros: document.getElementById('cLitros').value,
+          totalPagado: document.getElementById('cTotal').value,
+          tanqueLleno: document.getElementById('cTanqueLleno').value,
+          metodoPago: document.getElementById('cMetodo').value,
+          notas: document.getElementById('cNotas').value,
+          fotoBase64: fotoGasBase64,
+          fotoMime: fotoGasMime
+        });
+        renderTodo();
+        e.target.reset();
+        limpiarFotoGas();
+        setHoy();
+        document.getElementById('cVehiculo').value = vehiculoActivoGas;
+        actualizarRefOdometro();
+        toast('Carga de gasolina guardada', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function confirmarEliminarGas(id) {
+      if (!confirm('¿Eliminar esta carga de gasolina y su gasto asociado?')) return;
+      showLoader('Eliminando carga...');
+      try {
+        appData = await callGAS('eliminarCargaGasolina', id);
+        renderTodo();
+        toast('Carga eliminada');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    /* ==================== INGRESOS, GASTOS, SERVICIOS Y DEUDAS ==================== */
+    async function enviarIngreso(e) {
+      e.preventDefault();
+      cerrarModal('modalIngreso');
+      showLoader('Guardando ingreso...');
+      try {
+        appData = await callGAS('registrarIngreso', {
+          monto: document.getElementById('iMonto').value,
+          concepto: document.getElementById('iConcepto').value,
+          fecha: document.getElementById('iFecha').value,
+          quincena: document.getElementById('iQuincena').value
+        });
+        renderTodo();
+        e.target.reset();
+        toast('Ingreso guardado', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function enviarGasto(e) {
+      e.preventDefault();
+      cerrarModal('modalGasto');
+      showLoader('Guardando gasto...');
+      try {
+        appData = await callGAS('registrarGasto', {
+          monto: document.getElementById('gMonto').value,
+          concepto: document.getElementById('gConcepto').value,
+          categoria: document.getElementById('gCategoria').value,
+          metodoPago: document.getElementById('gMetodo').value,
+          fecha: document.getElementById('gFecha').value
+        });
+        renderTodo();
+        e.target.reset();
+        toast('Gasto guardado', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    async function confirmarEliminarGasto(id) {
+      if (!confirm('¿Eliminar este gasto?')) return;
+      showLoader('Eliminando gasto...');
+      try {
+        appData = await callGAS('eliminarGasto', id);
+        renderTodo();
+        toast('Gasto eliminado');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function iniciarEscaneoServicio(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      showLoader('Analizando recibo con IA...', 'Detectando servicio, monto y vencimiento');
+      comprimirImagen(file, async (b64, mime) => {
+        servTempFile = b64;
+        servTempMime = mime;
+        try {
+          const res = await callGAS('analizarReciboServicioConGemini', b64, mime);
+          document.getElementById('spServicio').value = res.servicio || '';
+          document.getElementById('spMonto').value = res.monto || '';
+          document.getElementById('spFechaLimite').value = res.fecha_limite || '';
+          document.getElementById('spAccion').value = res.estado_sugerido === 'pagado' ? 'pagado' : 'por_pagar';
+          abrirModal('modalServicio');
+        } catch (err) {
+          toast(err.message, 'err');
+        } finally {
+          hideLoader();
+        }
+      });
+      e.target.value = '';
+    }
+
+    async function confirmarReciboServicio(e) {
+      e.preventDefault();
+      cerrarModal('modalServicio');
+      showLoader('Guardando servicio...');
+      try {
+        appData = await callGAS('registrarReciboServicio', {
+          servicio: document.getElementById('spServicio').value,
+          monto: document.getElementById('spMonto').value,
+          fechaLimite: document.getElementById('spFechaLimite').value,
+          accion: document.getElementById('spAccion').value,
+          archivoBase64: servTempFile,
+          archivoMime: servTempMime
+        });
+        servTempFile = '';
+        renderTodo();
+        toast('Servicio actualizado', 'ok');
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function abrirPagoFijo(id) {
+      const f = appData.pagosFijos.find(x => x.id === id);
+      if (!f) return;
+      pagoRapidoCtx = { tipo: 'fijo', id: f.id };
+      document.getElementById('titlePagoRapido').textContent = 'Pagar ' + f.servicio;
+      document.getElementById('descPagoRapido').textContent = `Estimado: ${money(f.montoEstimado)}. Se marcará como pagado y se registrará en gastos.`;
+      document.getElementById('prMonto').value = f.montoEstimado || '';
+      document.getElementById('btnConfirmPagoRapido').textContent = 'Marcar como pagado';
+      abrirModal('modalPagoRapido');
+    }
+
+    function abrirAbonoDeuda(id, liquidar) {
+      const d = appData.deudas.find(x => x.id === id);
+      if (!d) return;
+      pagoRapidoCtx = { tipo: 'deuda', id: d.id, liquidar };
+      document.getElementById('titlePagoRapido').textContent = (liquidar ? 'Liquidar ' : 'Abonar a ') + d.acreedor;
+      document.getElementById('descPagoRapido').textContent = `Saldo actual: ${money(d.saldoActual)}${d.pagoMinimo ? ` · Mín/Meta: ${money(d.pagoMinimo)}` : ''}`;
+      document.getElementById('prMonto').value = liquidar ? (d.saldoActual || '') : (d.pagoMinimo || '');
+      document.getElementById('btnConfirmPagoRapido').textContent = liquidar ? 'Confirmar liquidación' : 'Registrar abono';
+      abrirModal('modalPagoRapido');
+    }
+
+    async function confirmarPagoRapido(e) {
+      e.preventDefault();
+      if (!pagoRapidoCtx) return;
+      const monto = document.getElementById('prMonto').value;
+      const ctx = pagoRapidoCtx;
+      cerrarModal('modalPagoRapido');
+      showLoader('Actualizando...');
+      try {
+        if (ctx.tipo === 'fijo') {
+          appData = await callGAS('marcarPagoFijoPagado', ctx.id, monto);
+          toast('Servicio pagado', 'ok');
+        } else {
+          appData = await callGAS('registrarAbonoDeuda', ctx.id, monto, ctx.liquidar);
+          toast(ctx.liquidar ? 'Deuda liquidada' : 'Abono registrado', 'ok');
+        }
+        renderTodo();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        hideLoader();
+        pagoRapidoCtx = null;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDialogLightDismissFallback();
+      setHoy();
+      cargarDatos();
+    });
+  </script>
+</body>
+</html>
