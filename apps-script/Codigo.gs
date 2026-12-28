@@ -7,7 +7,8 @@
 
 const SPREADSHEET_ID = '1UXqh22QjnOilCbG0AWa7Utfd6mJAgfX0Qn8MapW2N5k';
 const DRIVE_FOLDER_NAME = 'Tickets_Finanzas_Personales';
-const GEMINI_MODEL = 'gemini-2.5-flash';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+const GEMINI_FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
 const DEFAULT_LISTA_SUPER = 'Súper Principal';
 
 const CATEGORIAS_SUPER = [
@@ -243,8 +244,6 @@ function llamarGeminiMultimodal_(prompt, base64Data, mimeType) {
     throw new Error('Falta GEMINI_API_KEY en Propiedades del script (Configuración del proyecto > Propiedades de secuencia de comandos).');
   }
   const cleanBase64 = base64Data.includes(',') ? base64Data.split(',')[1] : base64Data;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-
   const payload = {
     contents: [{
       parts: [
@@ -257,26 +256,39 @@ function llamarGeminiMultimodal_(prompt, base64Data, mimeType) {
       temperature: 0.1
     }
   };
+  const payloadStr = JSON.stringify(payload);
+  const modelos = Array.from(new Set([GEMINI_MODEL, ...(GEMINI_FALLBACK_MODELS || [])]));
+  let ultimoError = '';
 
-  const res = UrlFetchApp.fetch(url, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { 'x-goog-api-key': apiKey },
-    payload: JSON.stringify(payload),
-    muteHttpExceptions: true
-  });
+  for (let i = 0; i < modelos.length; i++) {
+    const modelo = modelos[i];
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`;
+    const res = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-goog-api-key': apiKey },
+      payload: payloadStr,
+      muteHttpExceptions: true
+    });
 
-  const code = res.getResponseCode();
-  const body = res.getContentText();
-  if (code !== 200) {
-    throw new Error(`Error Gemini (${code}): ${body.slice(0, 220)}`);
+    const code = res.getResponseCode();
+    const body = res.getContentText();
+    if (code === 200) {
+      const parsed = JSON.parse(body);
+      const parts = parsed.candidates && parsed.candidates[0] && parsed.candidates[0].content && parsed.candidates[0].content.parts;
+      const text = parts && parts.map(p => p.text || '').join('').trim();
+      if (!text) throw new Error('Gemini no pudo leer el texto de la imagen. Intenta con mejor luz y enfoque.');
+      return parseJsonLimpio_(text);
+    }
+
+    ultimoError = `Error Gemini (${code} - ${modelo}): ${body.slice(0, 220)}`;
+    // Si es 404 (modelo retirado), 429 (cuota) o 503 (saturado), intentar el siguiente modelo
+    if (code !== 404 && code !== 429 && code !== 503) {
+      throw new Error(ultimoError);
+    }
   }
 
-  const parsed = JSON.parse(body);
-  const parts = parsed.candidates && parsed.candidates[0] && parsed.candidates[0].content && parsed.candidates[0].content.parts;
-  const text = parts && parts.map(p => p.text || '').join('').trim();
-  if (!text) throw new Error('Gemini no pudo leer el texto de la imagen. Intenta con mejor luz y enfoque.');
-  return parseJsonLimpio_(text);
+  throw new Error(ultimoError || 'No se pudo conectar con Gemini.');
 }
 
 function analizarTicketConGemini(base64Data, mimeType) {
