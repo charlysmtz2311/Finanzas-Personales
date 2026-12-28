@@ -233,7 +233,12 @@ function parseJsonLimpio_(text) {
 }
 
 function llamarGeminiMultimodal_(prompt, base64Data, mimeType) {
-  const apiKey = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+  const props = PropertiesService.getScriptProperties();
+  const rawKey = props.getProperty('GEMINI_API_KEY')
+    || props.getProperty('gemini_api_key')
+    || props.getProperty('Gemini_Api_Key')
+    || '';
+  const apiKey = String(rawKey).trim();
   if (!apiKey) {
     throw new Error('Falta GEMINI_API_KEY en Propiedades del script (Configuración del proyecto > Propiedades de secuencia de comandos).');
   }

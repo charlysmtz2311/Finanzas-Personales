@@ -1141,9 +1141,9 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       const bg = tipo === 'err' ? 'bg-[#FF3B30]/95' : (tipo === 'ok' ? 'bg-[#16A34A]/95' : 'bg-[#0D1526]/92');
-      t.className = `ios-toast px-4 py-2.5 rounded-full text-[13px] font-semibold shadow-lg text-white ${bg}`;
+      t.className = `ios-toast px-4 py-3 rounded-2xl text-[13px] font-semibold leading-snug text-center shadow-lg text-white w-max max-w-[90vw] ${bg}`;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 3400);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), tipo === 'err' ? 5000 : 3400);
     }
 
     // Wrapper seguro de google.script.run (siempre maneja errores y nunca traba el loader)
